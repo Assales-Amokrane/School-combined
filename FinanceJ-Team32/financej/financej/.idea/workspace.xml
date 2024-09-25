@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="55e6ad04-06ca-44f6-85c4-8885c8cb4b33" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../FinanceJ.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Account.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Category.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DBUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FinanceJ.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Ledger.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Reports.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/FinanceJ.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Account$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Account$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Account$3.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Account$4.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Account$5$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Account$5.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Account.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/AccountListTableModel.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/AccountTotalTableModel.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Category$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Category$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Category$3.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Category$4.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Category$5$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Category$5.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Category.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/CategoryListTableModel.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/DBUtils.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/FinanceJ$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/FinanceJ$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/FinanceJ$3.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/FinanceJ$4.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/FinanceJ$5.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/FinanceJ$6.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/FinanceJ$7.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/FinanceJ$8.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/FinanceJ.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Ledger$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Ledger$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Ledger$3.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Ledger$4.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Ledger$5.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Ledger$6$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Ledger$6.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Ledger.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/LedgerListTableModel.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Reports$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Reports$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Reports$3.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Reports$4$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Reports$4.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/Reports.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/TransactionAccountReport.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/financej/TransactionCategoryReport.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../out/production/FinanceJ/ca/etsmtl/log240/settings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../settings.xml" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 6
+}]]></component>
+  <component name="ProjectId" id="2mZKOvWI0FkFONPn8O23MttczT2" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-b114ca120d71-intellij.indexing.shared.core-IU-242.21829.142" />
+        <option value="bundled-js-predefined-d6986cc7102b-7c0b70fcd90d-JavaScript-IU-242.21829.142" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="55e6ad04-06ca-44f6-85c4-8885c8cb4b33" name="Changes" comment="" />
+      <created>1727278631275</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1727278631275</updated>
+      <workItem from="1727278632337" duration="110000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
