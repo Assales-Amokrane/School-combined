@@ -51,7 +51,33 @@
             <version>10.11.1.1</version>
         </dependency>
     </dependencies>
+    <distributionManagement>
+        <site>
+            <id>${host}</id>
+            <url>scp://${admin-username}@${host}/var/www/log240/</url>
+        </site>
+        <repository>
+            <id>${host}</id>
+            <url>scp://username@host/</url>
+        </repository>
+    </distributionManagement>
     <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-site-plugin</artifactId>
+                    <version>3.4</version>
+                    <dependencies>
+                        <dependency><!-- add support for ssh/scp -->
+                            <groupId>org.apache.maven.wagon</groupId>
+                            <artifactId>wagon-ssh</artifactId>
+                            <version>2.10</version>
+                        </dependency>
+                    </dependencies>
+                </plugin>
+            </plugins>
+        </pluginManagement>
         <plugins>
         <!-- exec plugin to run java application through maven -->
             <plugin>
