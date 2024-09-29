@@ -1,0 +1,19 @@
+----------------------------------------------------------------
+Sun Sep 29 15:20:08 EDT 2024:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.11.1.1 - (1616546): instance a816c00e-0192-3f39-d8c1-00000930d560 
+on database directory C:\Users\Assal\Documents\Cours\Cours_Programtion\LOG240\LABO\FinanceJ-Team32\financej\FinanceJDB with class loader java.net.URLClassLoader@37a2b9ed 
+Loaded from file:/C:/Users/Assal/.m2/repository/org/apache/derby/derby/10.11.1.1/derby-10.11.1.1.jar
+java.vendor=Amazon.com Inc.
+java.runtime.version=1.8.0_422-b05
+user.dir=C:\Users\Assal\Documents\Cours\Cours_Programtion\LOG240\LABO\FinanceJ-Team32\financej
+os.name=Windows 11
+os.arch=amd64
+os.version=10.0
+derby.system.home=null
+Database Class Loader started - derby.database.classpath=''
+----------------------------------------------------------------
+Sun Sep 29 15:20:11 EDT 2024: Shutting down Derby engine
+----------------------------------------------------------------
+Sun Sep 29 15:20:11 EDT 2024:
+Shutting down instance a816c00e-0192-3f39-d8c1-00000930d560 on database directory C:\Users\Assal\Documents\Cours\Cours_Programtion\LOG240\LABO\FinanceJ-Team32\financej\FinanceJDB with class loader java.net.URLClassLoader@37a2b9ed 
+----------------------------------------------------------------
