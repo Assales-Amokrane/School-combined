@@ -35,6 +35,15 @@
         </project.build.sourceEncoding>
     </properties>
 
+    <scm>
+        <url>https://github.com/SascryTheBest/FinanceJ-Team32</url>
+    </scm>
+
+    <issueManagement>
+        <system>Trac</system>
+        <url>http://log240-20243-12.logti.etsmtl.ca/trac/</url>
+    </issueManagement>
+
     <dependencies>
         <dependency>
             <groupId>org.apache.derby</groupId>
@@ -78,6 +87,8 @@
                                 <report>project-team</report>
                                 <report>plugins</report>
                                 <report>summary</report>
+                                <report>issue-tracking</report>
+                                <report>scm</report>
                             </reports>
                         </plugin>
                         <plugin>
@@ -119,6 +130,22 @@
                                     <reports>
                                         <report>report-merge-chart</report>
                                         <report>report-movers-all</report>
+                                    </reports>
+                                </reportSet>
+                            </reportSets>
+                        </plugin>
+                        <plugin>
+                            <groupId>org.apache.maven.plugins</groupId>
+                            <artifactId>maven-changes-plugin</artifactId>
+                            <version>2.10</version>
+                            <configuration>
+                                <tracUser>admin</tracUser>
+                                <tracPassword>admin</tracPassword>
+                            </configuration>
+                            <reportSets>
+                                <reportSet>
+                                    <reports>
+                                        <report>trac-report</report>
                                     </reports>
                                 </reportSet>
                             </reportSets>
