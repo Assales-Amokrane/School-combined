@@ -11,21 +11,31 @@ import javax.swing.table.*;
 import javax.swing.*;
 
 /**
+ * The type Account.
  *
- * @author  rovitotv
+ * @author rovitotv
  */
 public class Account extends javax.swing.JDialog {
 
 	private Connection conn = null;
 	private AccountListTableModel dataModel;
 
-	/** Creates new form Account */
+	/**
+	 * Creates new form Account  @param parent the parent
+	 *
+	 * @param modal the modal
+	 */
 	public Account(java.awt.Frame parent, boolean modal) {
 		super(parent, modal);
 		initComponents();
 		AccountListTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 	}
 
+	/**
+	 * Set db connection.
+	 *
+	 * @param DBConn the db conn
+	 */
 	public void SetDBConnection(Connection DBConn) {
 		conn = DBConn;
 		dataModel = new AccountListTableModel(conn);
@@ -196,6 +206,8 @@ public class Account extends javax.swing.JDialog {
 	}//GEN-LAST:event_AddAccountButtonActionPerformed
 
 	/**
+	 * Main.
+	 *
 	 * @param args the command line arguments
 	 */
 	public static void main(String args[]) {
@@ -227,11 +239,19 @@ public class Account extends javax.swing.JDialog {
 	// End of variables declaration//GEN-END:variables
 }
 
+/**
+ * The type Account list table model.
+ */
 class AccountListTableModel extends AbstractTableModel {
 
 	private String[] columnNames = {"Name", "Description"};
 	private Connection conn = null;
 
+	/**
+	 * Instantiates a new Account list table model.
+	 *
+	 * @param DBConn the db conn
+	 */
 	public AccountListTableModel(Connection DBConn) {
 		conn = DBConn;
 	}
@@ -329,6 +349,11 @@ class AccountListTableModel extends AbstractTableModel {
 		}
 	}
 
+	/**
+	 * Delete account.
+	 *
+	 * @param row the row
+	 */
 	public void DeleteAccount(int row) {
 		Statement s;
 		String AccountName;
@@ -349,6 +374,13 @@ class AccountListTableModel extends AbstractTableModel {
 		}
 	}
 
+	/**
+	 * Add account int.
+	 *
+	 * @param Name        the name
+	 * @param Description the description
+	 * @return the int
+	 */
 	public int AddAccount(String Name, String Description) {
 		int ErrorCode = 0;
 		PreparedStatement psInsert;
