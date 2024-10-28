@@ -144,7 +144,7 @@ public class DBUtils {
         //  System.out.println("Just got the warning - table exists OK ");
         return true;
     }
-    
+
     public static void main(String[] args) {
         // This method allows stand-alone testing of the getWishItem method
         String answer;

@@ -12,8 +12,7 @@ import javax.swing.*;
 import java.awt.Color;
 
 /**
- *
- * @author  rovitotv
+ * @author rovitotv
  */
 public class FinanceJ extends javax.swing.JFrame {
     // define the driver to use 
@@ -28,37 +27,37 @@ public class FinanceJ extends javax.swing.JFrame {
     private Ledger LedgerDialog;
     private Reports ReportsDialog;
     private AccountTotalTableModel dataModel;
-    
-  public static void LoadDBDriver() {
+
+    public static void LoadDBDriver() {
         try {
             /*
-             **  Load the Derby driver. 
+             **  Load the Derby driver.
              **     When the embedded Driver is used this action start the Derby engine.
              **  Catch an error and suggest a CLASSPATH problem
              */
-           Class.forName(driver).newInstance();
+            Class.forName(driver).newInstance();
             System.out.println(driver + " loaded. ");
         } catch (java.lang.ClassNotFoundException e) {
             System.err.print("ClassNotFoundException: ");
             System.err.println(e.getMessage());
             System.out.println("\n    >>> Please check your CLASSPATH variable   <<<\n");
         } catch (InstantiationException e) {
-			// TODO Auto-generated catch block
-        	System.out.println("\n    >>> Instantiation Exception   <<<\n");
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			// TODO Auto-generated catch block
-			System.out.println("\n    >>> Illegal Access Exception   <<<\n");
-			e.printStackTrace();
-		}
-    } 
+            // TODO Auto-generated catch block
+            System.out.println("\n    >>> Instantiation Exception   <<<\n");
+            e.printStackTrace();
+        } catch (IllegalAccessException e) {
+            // TODO Auto-generated catch block
+            System.out.println("\n    >>> Illegal Access Exception   <<<\n");
+            e.printStackTrace();
+        }
+    }
 
     public static void CreateDBConnection() {
         try {
             conn = DriverManager.getConnection(connectionURL);
             System.out.println("Connected to database " + dbName);
         } catch (Throwable e) {
-            /*       Catch all exceptions and pass them to 
+            /*       Catch all exceptions and pass them to
              **       the exception reporting method             */
             System.out.println(" . . . exception thrown:");
             errorPrint(e);
@@ -85,7 +84,7 @@ public class FinanceJ extends javax.swing.JFrame {
                 System.out.println(" . . . . creating table ledger");
                 s.execute(CreateStringLedger);
             }
-        
+
             s.close();
         } catch (Throwable e) {
             System.out.println(" . . . exception thrown:");
@@ -103,7 +102,7 @@ public class FinanceJ extends javax.swing.JFrame {
         }
 
         /*** In embedded mode, an application should shut down Derby.
-        Shutdown throws the XJ015 exception to confirm success. ***/
+         Shutdown throws the XJ015 exception to confirm success. ***/
         if (driver.equals("org.apache.derby.jdbc.EmbeddedDriver")) {
             boolean gotSQLExc = false;
             try {
@@ -120,7 +119,7 @@ public class FinanceJ extends javax.swing.JFrame {
             }
         }
     }
-    
+
     public void UpdateTotal() {
         ResultSet LedgerResult;
         Statement s;
@@ -133,24 +132,26 @@ public class FinanceJ extends javax.swing.JFrame {
                 LedgerResult = s.executeQuery("select sum(amount) from ledger");
                 while (LedgerResult.next()) {
                     if (LedgerResult.getFloat(1) <= 0) {
-                        Color fg = new Color(255,51,50);
+                        Color fg = new Color(255, 51, 50);
                         TotalLabel.setForeground(fg);
                     } else {
                         Color fg = new Color(0, 0, 0);
                         TotalLabel.setForeground(fg);
                     }
-                  TotalStr = String.format("$%12.2f", LedgerResult.getFloat(1));
-                  TotalLabel.setText(TotalStr);
+                    TotalStr = String.format("$%12.2f", LedgerResult.getFloat(1));
+                    TotalLabel.setText(TotalStr);
                 }
             } catch (Throwable e) {
                 System.out.println(" . . . exception thrown: in AccountListTableModel getValueAt");
                 e.printStackTrace();
             }
         }
-    
+
     }
-    
-    /** Creates new form FinanceJ */
+
+    /**
+     * Creates new form FinanceJ
+     */
     public FinanceJ() {
         LoadDBDriver();
         CreateDBConnection();
@@ -165,23 +166,24 @@ public class FinanceJ extends javax.swing.JFrame {
         AccountDialog = new Account(this, true);
         AccountDialog.setVisible(false);
         AccountDialog.SetDBConnection(conn);
-        
+
         CategoryDialog = new Category(this, true);
         CategoryDialog.setVisible(false);
         CategoryDialog.SetDBConnection(conn);
-        
+
         ReportsDialog = new Reports(this, true);
         ReportsDialog.setVisible(false);
         ReportsDialog.SetDBConnection(conn);
-        
+
         dataModel = new AccountTotalTableModel(conn);
         AccountTotalTable.setModel(dataModel);
         AccountTotalTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        
+
         UpdateTotal();
     }
-    
-    /** This method is called from within the constructor to
+
+    /**
+     * This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
      * always regenerated by the Form Editor.
@@ -205,9 +207,11 @@ public class FinanceJ extends javax.swing.JFrame {
             public void windowActivated(java.awt.event.WindowEvent evt) {
                 formWindowActivated(evt);
             }
+
             public void windowClosed(java.awt.event.WindowEvent evt) {
                 formWindowClosed(evt);
             }
+
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
             }
@@ -242,29 +246,29 @@ public class FinanceJ extends javax.swing.JFrame {
         });
 
         AccountTotalTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null},
-                {null, null},
-                {null, null},
-                {null, null}
-            },
-            new String [] {
-                "Account", "Balance"
-            }
+                new Object[][]{
+                        {null, null},
+                        {null, null},
+                        {null, null},
+                        {null, null}
+                },
+                new String[]{
+                        "Account", "Balance"
+                }
         ) {
-            Class[] types = new Class [] {
-                java.lang.String.class, java.lang.Float.class
+            Class[] types = new Class[]{
+                    java.lang.String.class, java.lang.Float.class
             };
-            boolean[] canEdit = new boolean [] {
-                false, false
+            boolean[] canEdit = new boolean[]{
+                    false, false
             };
 
             public Class getColumnClass(int columnIndex) {
-                return types [columnIndex];
+                return types[columnIndex];
             }
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
+                return canEdit[columnIndex];
             }
         });
         jScrollPane1.setViewportView(AccountTotalTable);
@@ -285,47 +289,47 @@ public class FinanceJ extends javax.swing.JFrame {
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(18, 18, 18)
-                        .addComponent(TotalLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(CategoriesButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
-                            .addComponent(LedgerButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
-                            .addComponent(AccountButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
-                            .addComponent(ReportsButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
-                            .addComponent(ExitButton, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 375, Short.MAX_VALUE)))
-                .addContainerGap())
+                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addGroup(layout.createSequentialGroup()
+                                                .addComponent(jLabel1)
+                                                .addGap(18, 18, 18)
+                                                .addComponent(TotalLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(layout.createSequentialGroup()
+                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                                        .addComponent(CategoriesButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
+                                                        .addComponent(LedgerButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
+                                                        .addComponent(AccountButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
+                                                        .addComponent(ReportsButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
+                                                        .addComponent(ExitButton, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE))
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 375, Short.MAX_VALUE)))
+                                .addContainerGap())
         );
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(28, 28, 28)
-                .addComponent(LedgerButton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(CategoriesButton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(AccountButton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(ReportsButton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(ExitButton)
-                .addContainerGap(141, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(26, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(TotalLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1))
-                .addGap(35, 35, 35))
+                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addGap(28, 28, 28)
+                                .addComponent(LedgerButton)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(CategoriesButton)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(AccountButton)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(ReportsButton)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(ExitButton)
+                                .addContainerGap(141, Short.MAX_VALUE))
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addContainerGap(26, Short.MAX_VALUE)
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(TotalLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel1))
+                                .addGap(35, 35, 35))
         );
 
         pack();
@@ -336,7 +340,7 @@ public class FinanceJ extends javax.swing.JFrame {
     }//GEN-LAST:event_formWindowClosing
 
     private void ExitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExitButtonActionPerformed
-       dispose(); 
+        dispose();
     }//GEN-LAST:event_ExitButtonActionPerformed
 
     private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
@@ -359,14 +363,14 @@ public class FinanceJ extends javax.swing.JFrame {
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
         // refreshes the window
-        dataModel.fireTableDataChanged();        
+        dataModel.fireTableDataChanged();
         UpdateTotal();
     }//GEN-LAST:event_formWindowActivated
 
     private void ReportsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ReportsButtonActionPerformed
         ReportsDialog.setVisible(true);
-}//GEN-LAST:event_ReportsButtonActionPerformed
-    
+    }//GEN-LAST:event_ReportsButtonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -377,7 +381,7 @@ public class FinanceJ extends javax.swing.JFrame {
             }
         });
     }
-    
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton;
     private javax.swing.JTable AccountTotalTable;
@@ -391,6 +395,7 @@ public class FinanceJ extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
     //   ## DERBY EXCEPTION REPORTING CLASSES  ## 
+
     /***     Exception reporting methods
      **      with special handling of SQLExceptions
      ***/

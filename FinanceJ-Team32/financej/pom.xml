@@ -63,6 +63,7 @@
     </distributionManagement>
 
     <build>
+
         <pluginManagement>
             <plugins>
                 <plugin>
@@ -186,10 +187,11 @@
                                 </reportSet>
                             </reportSets>
                         </plugin>
-                    </reportPlugins>
 
+                    </reportPlugins>
                 </configuration>
             </plugin>
         </plugins>
+
     </build>
 </project>
