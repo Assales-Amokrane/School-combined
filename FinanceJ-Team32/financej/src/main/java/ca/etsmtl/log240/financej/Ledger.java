@@ -331,14 +331,14 @@ public class Ledger extends javax.swing.JDialog {
         
         
         
-        	if (CategoryComboBox.getSelectedItem() == null){
+            if (CategoryComboBox.getSelectedItem() == null){
            System.out.println("...exception thrown: in AddTransactionButtonActionPerformed");
             JOptionPane.showMessageDialog(this,
                     "Error. Category must be created first.",
                     "Error", JOptionPane.ERROR_MESSAGE);
             return;}
-        	
-        	if (AccountsComboBox.getSelectedItem() == null){
+            
+            if (AccountsComboBox.getSelectedItem() == null){
                 System.out.println("...exception thrown: in AddTransactionButtonActionPerformed");
                  JOptionPane.showMessageDialog(this,
                          "Error. Account must be created first.",
