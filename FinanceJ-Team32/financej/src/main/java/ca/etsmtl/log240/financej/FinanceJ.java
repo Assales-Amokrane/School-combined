@@ -474,7 +474,7 @@ public class FinanceJ extends javax.swing.JFrame {
             sqle =
                     sqle.getNextException();
         }
-    }  //  END SQLExceptionPrint   	
+    }  //  END SQLExceptionPrint       
 
 }
 
