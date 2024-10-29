@@ -5,6 +5,9 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.util.Scanner;
 
 public class Login extends javax.swing.JFrame {
 
@@ -50,14 +53,8 @@ public class Login extends javax.swing.JFrame {
                 String username = userText.getText();
                 String password = new String(passText.getPassword());
 
-                // You can add authentication logic here
-                if ("admin".equals(username) && "admin".equals(password)) {
-                    JOptionPane.showMessageDialog(frame, "Login successful!");
-                    financeJ.setVisible(true);
-                    frame.dispose();
-                } else {
-                    JOptionPane.showMessageDialog(frame, "Invalid username or password.");
-                }
+                authenticate(frame, "admin.TXT", username, password);
+                authenticate(frame, "users.TXT", username, password);
             }
         });
 
@@ -67,12 +64,52 @@ public class Login extends javax.swing.JFrame {
 
         frame.setVisible(true);
     }
-    public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new Login().initLogin();
+
+    public void authenticate(JFrame frame, String filename, String username,
+                             String password){
+        try {
+            FileReader fr = new FileReader(filename);
+            Scanner scanner = new Scanner(fr);
+            scanner.useDelimiter(",");
+
+            boolean b = false;
+
+            System.out.println(username);
+            System.out.println(password);
+
+            while (scanner.hasNext()) {
+                String un = scanner.next();
+                String pass = scanner.next();
+                System.out.println(un);
+                System.out.println(pass);
+
+                if (username.trim().equals(un.trim().replaceAll("\n", ""
+                )) && password.trim().equals(
+                        pass.trim().replaceAll("\n", ""))) {
+                    JOptionPane.showMessageDialog(frame, "Login successful!");
+                    financeJ.setVisible(true);
+                    scanner.close();
+                    b = true;
+                    frame.dispose();
+                }
             }
-        });
+            if(!b){
+                JOptionPane.showMessageDialog(frame, "Invalid username or password.");
+            }
+
+        } catch (FileNotFoundException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
+
+
+
+
+
+
+    public static void main(String[] args) {
+        java.awt.EventQueue.invokeLater(() -> new Login().initLogin());
     }
 }
 
