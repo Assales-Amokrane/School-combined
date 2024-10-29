@@ -1,5 +1,5 @@
 package ca.etsmtl.log240.financej;
-/*
+/**
  * FinanceJ.java
  *
  * Created on March 4, 2008, 10:46 PM
@@ -349,38 +349,70 @@ public class FinanceJ extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * 
+     * @param evt
+     */
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
         ShutdownDB();
     }//GEN-LAST:event_formWindowClosing
 
+    /**
+     * 
+     * @param evt
+     */
     private void ExitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExitButtonActionPerformed
        dispose(); 
     }//GEN-LAST:event_ExitButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
         ShutdownDB();
     }//GEN-LAST:event_formWindowClosed
 
+    /**
+     * 
+     * @param evt
+     */
     private void AccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountButtonActionPerformed
         AccountDialog.setVisible(true);
     }//GEN-LAST:event_AccountButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void CategoriesButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoriesButtonActionPerformed
         CategoryDialog.setVisible(true);
     }//GEN-LAST:event_CategoriesButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void LedgerButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LedgerButtonActionPerformed
         LedgerDialog.BuildAccountsComboBox();
         LedgerDialog.BuildCategoryComboBox();
         LedgerDialog.setVisible(true);
     }//GEN-LAST:event_LedgerButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
         // refreshes the window
         dataModel.fireTableDataChanged();        
         UpdateTotal();
     }//GEN-LAST:event_formWindowActivated
 
+    /**
+     * 
+     * @param evt
+     */
     private void ReportsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ReportsButtonActionPerformed
         ReportsDialog.setVisible(true);
 }//GEN-LAST:event_ReportsButtonActionPerformed
@@ -463,10 +495,16 @@ class AccountTotalTableModel extends AbstractTableModel {
         conn = DBConn;
     }
 
+    /**
+     * gets the column count 
+     */
     public int getColumnCount() {
         return columnNames.length;
     }
 
+    /**
+     * gets the column count
+     */
     public int getRowCount() {
         ResultSet AccountResult;
         Statement s;
@@ -488,10 +526,19 @@ class AccountTotalTableModel extends AbstractTableModel {
         return NumRecords;
     }
 
+    /**
+     * 
+     * @param col the column number
+     */
     public String getColumnName(int col) {
         return columnNames[col];
     }
 
+    /**
+     * 
+     * @param col the column number
+     * @param row the row number
+     */
     public Object getValueAt(int row, int col) {
         ResultSet AccountResult;
         Statement s;
@@ -519,13 +566,19 @@ class AccountTotalTableModel extends AbstractTableModel {
         return "";
     }
 
+    /**
+     * 
+     * @param col the column number
+     */
     public Class getColumnClass(int c) {
         return getValueAt(0, c).getClass();
     }
 
-    /*
+    /**
      * Don't need to implement this method unless your table's
      * editable.
+     * @param col the column number
+     * @param row the row number
      */
     public boolean isCellEditable(int row, int col) {
         //Note that the data/cell address is constant,

@@ -176,10 +176,18 @@ public class Account extends javax.swing.JDialog {
 
 		pack();
 	}// </editor-fold>//GEN-END:initComponents
+	
+	/**
+	 * 
+	 * @param evt
+	 */
 	private void CloseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CloseButtonActionPerformed
 		setVisible(false);
 	}//GEN-LAST:event_CloseButtonActionPerformed
-
+	/**
+	 * 
+	 * @param evt
+	 */
 	private void DeleteAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteAccountButtonActionPerformed
 		if (AccountListTable.getSelectionModel().getLeadSelectionIndex() >= 0) {
 			System.out.println("delete row:" + AccountListTable.getSelectionModel().getLeadSelectionIndex());
@@ -191,6 +199,10 @@ public class Account extends javax.swing.JDialog {
 		}
 	}//GEN-LAST:event_DeleteAccountButtonActionPerformed
 
+	/**
+	 * 
+	 * @param evt
+	 */
 	private void AddAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddAccountButtonActionPerformed
 		int ReturnCode;
 
@@ -256,10 +268,16 @@ class AccountListTableModel extends AbstractTableModel {
 		conn = DBConn;
 	}
 
+	/**
+	 * get the column count
+	 */
 	public int getColumnCount() {
 		return columnNames.length;
 	}
 
+	/**
+	 * get the row count
+	 */
 	public int getRowCount() {
 		ResultSet AccountResult;
 		Statement s;
@@ -280,10 +298,21 @@ class AccountListTableModel extends AbstractTableModel {
 		return 0;
 	}
 
+	/**
+	 * get the column name
+	 * 
+	 * @param col column number
+	 */
 	public String getColumnName(int col) {
 		return columnNames[col];
 	}
 
+	/**
+	 * get the value at
+	 * 
+	 * @param row row number
+	 * @param col column number
+	 */
 	public Object getValueAt(int row, int col) {
 		ResultSet AccountResult;
 		Statement s;
@@ -311,13 +340,21 @@ class AccountListTableModel extends AbstractTableModel {
 		return "";
 	}
 
+	/**
+	 * get the column class
+	 * 
+	 * @param c column class
+	 */
 	public Class getColumnClass(int c) {
 		return getValueAt(0, c).getClass();
 	}
 
-	/*
+	/**
 	 * Don't need to implement this method unless your table's
 	 * editable.
+	 * 
+	 * @param row row number
+	 * @param col column number
 	 */
 	public boolean isCellEditable(int row, int col) {
 		//Note that the data/cell address is constant,
@@ -331,6 +368,12 @@ class AccountListTableModel extends AbstractTableModel {
 		}
 	}
 
+	/**
+	 * 
+	 * @param value object value
+	 * @param row row number
+	 * @param col column number
+	 */
 	public void setValueAt(Object value, int row, int col) {
 		String SQLString;
 

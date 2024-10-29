@@ -1,5 +1,5 @@
 package ca.etsmtl.log240.financej;
-/*
+/**
  * Ledger.java
  *
  * Created on March 9, 2008, 11:40 PM
@@ -302,10 +302,19 @@ public class Ledger extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    /**
+     * 
+     * @param evt
+     */
     private void CloseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CloseButtonActionPerformed
         setVisible(false);
     }//GEN-LAST:event_CloseButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void AddTransactionButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddTransactionButtonActionPerformed
         int ReturnCode;
         String AmountValue;
@@ -380,6 +389,10 @@ public class Ledger extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_AddTransactionButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void DeleteTransactionButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteTransactionButtonActionPerformed
         if (LedgerTable.getSelectionModel().getLeadSelectionIndex() >= 0) {
             System.out.println("delete row:" + LedgerTable.getSelectionModel().getLeadSelectionIndex());
@@ -391,6 +404,10 @@ public class Ledger extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_DeleteTransactionButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void AccountsComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountsComboBoxActionPerformed
         System.out.println("Accounts Combo Box Performed:" + (String) AccountsComboBox.getSelectedItem());
         if ((AccountsComboBox.getSelectedItem() != null) && (dataModel != null)) {
@@ -473,6 +490,10 @@ class LedgerListTableModel extends AbstractTableModel {
         TotalLabel = Label;
     }
 
+    /**
+     * get the column count
+     * 
+     */
     public int getColumnCount() {
         return columnNames.length;
     }
@@ -486,6 +507,10 @@ class LedgerListTableModel extends AbstractTableModel {
         AccountSelected = Account;
     }
 
+    /**
+     * get the row count
+     * 
+     */
     public int getRowCount() {
         ResultSet LedgerResult;
         Statement s;
@@ -506,10 +531,21 @@ class LedgerListTableModel extends AbstractTableModel {
         return 0;
     }
 
+    /**
+     * get the column Name
+     * 
+     * @param col the column number
+     */
     public String getColumnName(int col) {
         return columnNames[col];
     }
 
+    /**
+     * get the value at cell
+     * 
+     * @param col the column number
+     * @param row the row number
+     */
     public Object getValueAt(int row, int col) {
         ResultSet LedgerResult;
         Statement s;
@@ -559,13 +595,21 @@ class LedgerListTableModel extends AbstractTableModel {
         return "";
     }
 
+    /**
+     * get the column class
+     * 
+     * @param c the classe number
+     */
     public Class getColumnClass(int c) {
         return getValueAt(0, c).getClass();
     }
 
-    /*
+    /**
      * Don't need to implement this method unless your table's
      * editable.
+     * 
+     * @param col the column number
+     * @param row the row number
      */
     public boolean isCellEditable(int row, int col) {
         //Note that the data/cell address is constant,
@@ -581,6 +625,13 @@ class LedgerListTableModel extends AbstractTableModel {
         }
     }
 
+    /**
+     * get the value at cell
+     *
+     * @param col the column number
+     * @param row the row number
+     * @param value the value object
+     */
     public void setValueAt(Object value, int row, int col) {
         String SQLString = "";
 
