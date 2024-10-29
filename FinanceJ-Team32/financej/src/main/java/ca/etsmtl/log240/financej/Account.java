@@ -11,26 +11,36 @@ import javax.swing.table.*;
 import javax.swing.*;
 
 /**
+ * The type Account.
  *
- * @author  rovitotv
+ * @author rovitotv
  */
 public class Account extends javax.swing.JDialog {
 
     private Connection conn = null;
     private AccountListTableModel dataModel;
 
-    /** Creates new form Account */
-    public Account(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
-        initComponents();
-        AccountListTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-    }
+	/**
+	 * Creates new form Account  @param parent the parent
+	 *
+	 * @param modal the modal
+	 */
+	public Account(java.awt.Frame parent, boolean modal) {
+		super(parent, modal);
+		initComponents();
+		AccountListTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+	}
 
-    public void SetDBConnection(Connection DBConn) {
-        conn = DBConn;
-        dataModel = new AccountListTableModel(conn);
-        AccountListTable.setModel(dataModel);
-    }
+	/**
+	 * Set db connection.
+	 *
+	 * @param DBConn the db conn
+	 */
+	public void SetDBConnection(Connection DBConn) {
+		conn = DBConn;
+		dataModel = new AccountListTableModel(conn);
+		AccountListTable.setModel(dataModel);
+	}
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -164,25 +174,37 @@ public class Account extends javax.swing.JDialog {
                                 .addContainerGap())
         );
 
-        pack();
-    }// </editor-fold>//GEN-END:initComponents
-    private void CloseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CloseButtonActionPerformed
-        setVisible(false);
-    }//GEN-LAST:event_CloseButtonActionPerformed
+		pack();
+	}// </editor-fold>//GEN-END:initComponents
+	
+	/**
+	 * 
+	 * @param evt
+	 */
+	private void CloseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CloseButtonActionPerformed
+		setVisible(false);
+	}//GEN-LAST:event_CloseButtonActionPerformed
+	/**
+	 * 
+	 * @param evt
+	 */
+	private void DeleteAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteAccountButtonActionPerformed
+		if (AccountListTable.getSelectionModel().getLeadSelectionIndex() >= 0) {
+			System.out.println("delete row:" + AccountListTable.getSelectionModel().getLeadSelectionIndex());
+			dataModel.DeleteAccount(AccountListTable.getSelectionModel().getLeadSelectionIndex());
+		} else { //nothing selected give error messge
+			JOptionPane.showMessageDialog(this,
+					"No account selected to delete, please select an account then click the delete button.",
+					"Error", JOptionPane.ERROR_MESSAGE);
+		}
+	}//GEN-LAST:event_DeleteAccountButtonActionPerformed
 
-    private void DeleteAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteAccountButtonActionPerformed
-        if (AccountListTable.getSelectionModel().getLeadSelectionIndex() >= 0) {
-            System.out.println("delete row:" + AccountListTable.getSelectionModel().getLeadSelectionIndex());
-            dataModel.DeleteAccount(AccountListTable.getSelectionModel().getLeadSelectionIndex());
-        } else { //nothing selected give error messge
-            JOptionPane.showMessageDialog(this,
-                    "No account selected to delete, please select an account then click the delete button.",
-                    "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_DeleteAccountButtonActionPerformed
-
-    private void AddAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddAccountButtonActionPerformed
-        int ReturnCode;
+	/**
+	 * 
+	 * @param evt
+	 */
+	private void AddAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddAccountButtonActionPerformed
+		int ReturnCode;
 
         ReturnCode = dataModel.AddAccount(NameTextField.getText(), DescriptionTextField.getText());
         if (ReturnCode == 0) {
@@ -195,11 +217,13 @@ public class Account extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_AddAccountButtonActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(new Runnable() {
+	/**
+	 * Main.
+	 *
+	 * @param args the command line arguments
+	 */
+	public static void main(String args[]) {
+		java.awt.EventQueue.invokeLater(new Runnable() {
 
             public void run() {
                 Account dialog = new Account(new javax.swing.JFrame(), true);
@@ -227,22 +251,36 @@ public class Account extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 }
 
+/**
+ * The type Account list table model.
+ */
 class AccountListTableModel extends AbstractTableModel {
 
     private String[] columnNames = {"Name", "Description"};
     private Connection conn = null;
 
-    public AccountListTableModel(Connection DBConn) {
-        conn = DBConn;
-    }
+	/**
+	 * Instantiates a new Account list table model.
+	 *
+	 * @param DBConn the db conn
+	 */
+	public AccountListTableModel(Connection DBConn) {
+		conn = DBConn;
+	}
 
-    public int getColumnCount() {
-        return columnNames.length;
-    }
+	/**
+	 * get the column count
+	 */
+	public int getColumnCount() {
+		return columnNames.length;
+	}
 
-    public int getRowCount() {
-        ResultSet AccountResult;
-        Statement s;
+	/**
+	 * get the row count
+	 */
+	public int getRowCount() {
+		ResultSet AccountResult;
+		Statement s;
 
         if (conn != null) {
             try {
@@ -260,14 +298,25 @@ class AccountListTableModel extends AbstractTableModel {
         return 0;
     }
 
-    public String getColumnName(int col) {
-        return columnNames[col];
-    }
+	/**
+	 * get the column name
+	 * 
+	 * @param col column number
+	 */
+	public String getColumnName(int col) {
+		return columnNames[col];
+	}
 
-    public Object getValueAt(int row, int col) {
-        ResultSet AccountResult;
-        Statement s;
-        int CurrentRow = 0;
+	/**
+	 * get the value at
+	 * 
+	 * @param row row number
+	 * @param col column number
+	 */
+	public Object getValueAt(int row, int col) {
+		ResultSet AccountResult;
+		Statement s;
+		int CurrentRow = 0;
 
         if (conn != null) {
             try {
@@ -291,17 +340,25 @@ class AccountListTableModel extends AbstractTableModel {
         return "";
     }
 
-    public Class getColumnClass(int c) {
-        return getValueAt(0, c).getClass();
-    }
+	/**
+	 * get the column class
+	 * 
+	 * @param c column class
+	 */
+	public Class getColumnClass(int c) {
+		return getValueAt(0, c).getClass();
+	}
 
-    /*
-     * Don't need to implement this method unless your table's
-     * editable.
-     */
-    public boolean isCellEditable(int row, int col) {
-        //Note that the data/cell address is constant,
-        //no matter where the cell appears onscreen.
+	/**
+	 * Don't need to implement this method unless your table's
+	 * editable.
+	 * 
+	 * @param row row number
+	 * @param col column number
+	 */
+	public boolean isCellEditable(int row, int col) {
+		//Note that the data/cell address is constant,
+		//no matter where the cell appears onscreen.
 
 
         if (col == 0) {
@@ -311,8 +368,14 @@ class AccountListTableModel extends AbstractTableModel {
         }
     }
 
-    public void setValueAt(Object value, int row, int col) {
-        String SQLString;
+	/**
+	 * 
+	 * @param value object value
+	 * @param row row number
+	 * @param col column number
+	 */
+	public void setValueAt(Object value, int row, int col) {
+		String SQLString;
 
         String AccountName;
         try {
@@ -329,10 +392,15 @@ class AccountListTableModel extends AbstractTableModel {
         }
     }
 
-    public void DeleteAccount(int row) {
-        Statement s;
-        String AccountName;
-        String SQLString;
+	/**
+	 * Delete account.
+	 *
+	 * @param row the row
+	 */
+	public void DeleteAccount(int row) {
+		Statement s;
+		String AccountName;
+		String SQLString;
 
         if (conn != null) {
             try {
@@ -349,9 +417,16 @@ class AccountListTableModel extends AbstractTableModel {
         }
     }
 
-    public int AddAccount(String Name, String Description) {
-        int ErrorCode = 0;
-        PreparedStatement psInsert;
+	/**
+	 * Add account int.
+	 *
+	 * @param Name        the name
+	 * @param Description the description
+	 * @return the int
+	 */
+	public int AddAccount(String Name, String Description) {
+		int ErrorCode = 0;
+		PreparedStatement psInsert;
 
         try {
             psInsert = conn.prepareStatement("insert into account(name, description) values(?,?)");

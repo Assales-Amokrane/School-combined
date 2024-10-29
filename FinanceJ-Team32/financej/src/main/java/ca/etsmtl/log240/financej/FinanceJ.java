@@ -1,5 +1,5 @@
 package ca.etsmtl.log240.financej;
-/*
+/**
  * FinanceJ.java
  *
  * Created on March 4, 2008, 10:46 PM
@@ -12,8 +12,9 @@ import javax.swing.*;
 import java.awt.Color;
 
 /**
+ * The type Finance j.
  *
- * @author  rovitotv
+ * @author rovitotv
  */
 public class FinanceJ extends javax.swing.JFrame {
     // define the driver to use 
@@ -28,8 +29,11 @@ public class FinanceJ extends javax.swing.JFrame {
     private Ledger LedgerDialog;
     private Reports ReportsDialog;
     private AccountTotalTableModel dataModel;
-    
-  public static void LoadDBDriver() {
+
+    /**
+     * Load db driver.
+     */
+    public static void LoadDBDriver() {
         try {
             /*
              **  Load the Derby driver. 
@@ -43,16 +47,19 @@ public class FinanceJ extends javax.swing.JFrame {
             System.err.println(e.getMessage());
             System.out.println("\n    >>> Please check your CLASSPATH variable   <<<\n");
         } catch (InstantiationException e) {
-            // TODO Auto-generated catch block
-            System.out.println("\n    >>> Instantiation Exception   <<<\n");
-            e.printStackTrace();
-        } catch (IllegalAccessException e) {
-            // TODO Auto-generated catch block
-            System.out.println("\n    >>> Illegal Access Exception   <<<\n");
-            e.printStackTrace();
-        }
-    } 
+			// TODO Auto-generated catch block
+        	System.out.println("\n    >>> Instantiation Exception   <<<\n");
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			// TODO Auto-generated catch block
+			System.out.println("\n    >>> Illegal Access Exception   <<<\n");
+			e.printStackTrace();
+		}
+    }
 
+    /**
+     * Create db connection.
+     */
     public static void CreateDBConnection() {
         try {
             conn = DriverManager.getConnection(connectionURL);
@@ -65,6 +72,9 @@ public class FinanceJ extends javax.swing.JFrame {
         }
     }
 
+    /**
+     * Create db tables.
+     */
     public static void CreateDBTables() {
         String CreateStringAccount = "create table account (name varchar(50) primary key, description varchar(250))";
         String CreateStringCategory = "create table category (name varchar(50) primary key, description varchar(250), budget float)";
@@ -93,6 +103,9 @@ public class FinanceJ extends javax.swing.JFrame {
         }
     }
 
+    /**
+     * Shutdown db.
+     */
     public static void ShutdownDB() {
         try {
             conn.close();
@@ -120,7 +133,10 @@ public class FinanceJ extends javax.swing.JFrame {
             }
         }
     }
-    
+
+    /**
+     * Update total.
+     */
     public void UpdateTotal() {
         ResultSet LedgerResult;
         Statement s;
@@ -149,8 +165,10 @@ public class FinanceJ extends javax.swing.JFrame {
         }
     
     }
-    
-    /** Creates new form FinanceJ */
+
+    /**
+     * Creates new form FinanceJ
+     */
     public FinanceJ() {
         LoadDBDriver();
         CreateDBConnection();
@@ -331,43 +349,77 @@ public class FinanceJ extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * 
+     * @param evt
+     */
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
         ShutdownDB();
     }//GEN-LAST:event_formWindowClosing
 
+    /**
+     * 
+     * @param evt
+     */
     private void ExitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExitButtonActionPerformed
        dispose(); 
     }//GEN-LAST:event_ExitButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
         ShutdownDB();
     }//GEN-LAST:event_formWindowClosed
 
+    /**
+     * 
+     * @param evt
+     */
     private void AccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountButtonActionPerformed
         AccountDialog.setVisible(true);
     }//GEN-LAST:event_AccountButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void CategoriesButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoriesButtonActionPerformed
         CategoryDialog.setVisible(true);
     }//GEN-LAST:event_CategoriesButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void LedgerButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LedgerButtonActionPerformed
         LedgerDialog.BuildAccountsComboBox();
         LedgerDialog.BuildCategoryComboBox();
         LedgerDialog.setVisible(true);
     }//GEN-LAST:event_LedgerButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
         // refreshes the window
         dataModel.fireTableDataChanged();        
         UpdateTotal();
     }//GEN-LAST:event_formWindowActivated
 
+    /**
+     * 
+     * @param evt
+     */
     private void ReportsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ReportsButtonActionPerformed
         ReportsDialog.setVisible(true);
 }//GEN-LAST:event_ReportsButtonActionPerformed
-    
+
     /**
+     * Main.
+     *
      * @param args the command line arguments
      */
     public static void main(String args[]) {
@@ -391,9 +443,11 @@ public class FinanceJ extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
     //   ## DERBY EXCEPTION REPORTING CLASSES  ## 
+
     /***     Exception reporting methods
-     **      with special handling of SQLExceptions
-     ***/
+     *      with special handling of SQLExceptions
+     * @param e the e
+     */
     static void errorPrint(Throwable e) {
         if (e instanceof SQLException) {
             SQLExceptionPrint((SQLException) e);
@@ -404,7 +458,12 @@ public class FinanceJ extends javax.swing.JFrame {
 
     }  // END errorPrint 
 
-    //  Iterates through a stack of SQLExceptions 
+    /**
+     * Sql exception print.
+     *
+     * @param sqle the sqle
+     */
+//  Iterates through a stack of SQLExceptions
     static void SQLExceptionPrint(SQLException sqle) {
         while (sqle != null) {
             System.out.println("\n---SQLException Caught---\n");
@@ -419,19 +478,33 @@ public class FinanceJ extends javax.swing.JFrame {
 
 }
 
+/**
+ * The type Account total table model.
+ */
 class AccountTotalTableModel extends AbstractTableModel {
 
     private String[] columnNames = {"Account", "Balance"};
     private Connection conn = null;
 
+    /**
+     * Instantiates a new Account total table model.
+     *
+     * @param DBConn the db conn
+     */
     public AccountTotalTableModel(Connection DBConn) {
         conn = DBConn;
     }
 
+    /**
+     * gets the column count 
+     */
     public int getColumnCount() {
         return columnNames.length;
     }
 
+    /**
+     * gets the column count
+     */
     public int getRowCount() {
         ResultSet AccountResult;
         Statement s;
@@ -453,10 +526,19 @@ class AccountTotalTableModel extends AbstractTableModel {
         return NumRecords;
     }
 
+    /**
+     * 
+     * @param col the column number
+     */
     public String getColumnName(int col) {
         return columnNames[col];
     }
 
+    /**
+     * 
+     * @param col the column number
+     * @param row the row number
+     */
     public Object getValueAt(int row, int col) {
         ResultSet AccountResult;
         Statement s;
@@ -484,13 +566,19 @@ class AccountTotalTableModel extends AbstractTableModel {
         return "";
     }
 
+    /**
+     * 
+     * @param col the column number
+     */
     public Class getColumnClass(int c) {
         return getValueAt(0, c).getClass();
     }
 
-    /*
+    /**
      * Don't need to implement this method unless your table's
      * editable.
+     * @param col the column number
+     * @param row the row number
      */
     public boolean isCellEditable(int row, int col) {
         //Note that the data/cell address is constant,

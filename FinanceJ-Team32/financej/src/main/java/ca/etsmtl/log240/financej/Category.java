@@ -11,21 +11,31 @@ import javax.swing.table.*;
 import javax.swing.*;
 
 /**
+ * The type Category.
  *
- * @author  rovitotv
+ * @author rovitotv
  */
 public class Category extends javax.swing.JDialog {
 
     private Connection conn = null;
     private CategoryListTableModel dataModel;
 
-    /** Creates new form Category */
+    /**
+     * Creates new form Category  @param parent the parent
+     *
+     * @param modal the modal
+     */
     public Category(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         CategoryListTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     }
 
+    /**
+     * Set db connection.
+     *
+     * @param DBConn the db conn
+     */
     public void SetDBConnection(Connection DBConn) {
         conn = DBConn;
         dataModel = new CategoryListTableModel(conn);
@@ -167,6 +177,11 @@ public class Category extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    
+    /**
+     * 
+     * @param evt
+     */
     private void AddCategoryButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddCategoryButtonActionPerformed
         int ReturnCode;
         String BudgetValue;
@@ -187,10 +202,18 @@ public class Category extends javax.swing.JDialog {
         }
 }//GEN-LAST:event_AddCategoryButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void CloseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CloseButtonActionPerformed
         setVisible(false);
     }//GEN-LAST:event_CloseButtonActionPerformed
 
+    /**
+     * 
+     * @param evt
+     */
     private void DeleteCategoryButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteCategoryButtonActionPerformed
         if (CategoryListTable.getSelectionModel().getLeadSelectionIndex() >= 0) {
             System.out.println("delete row:" + CategoryListTable.getSelectionModel().getLeadSelectionIndex());
@@ -203,6 +226,8 @@ public class Category extends javax.swing.JDialog {
     }//GEN-LAST:event_DeleteCategoryButtonActionPerformed
 
     /**
+     * Main.
+     *
      * @param args the command line arguments
      */
     public static void main(String args[]) {
@@ -236,19 +261,33 @@ public class Category extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 }
 
+/**
+ * The type Category list table model.
+ */
 class CategoryListTableModel extends AbstractTableModel {
 
     private String[] columnNames = {"Name", "Description", "Budget"};
     private Connection conn = null;
 
+    /**
+     * Instantiates a new Category list table model.
+     *
+     * @param DBConn the db conn
+     */
     public CategoryListTableModel(Connection DBConn) {
         conn = DBConn;
     }
 
+    /**
+     * get the column count
+     */
     public int getColumnCount() {
         return columnNames.length;
     }
 
+    /**
+     * get the row count
+     */
     public int getRowCount() {
         ResultSet AccountResult;
         Statement s;
@@ -269,10 +308,21 @@ class CategoryListTableModel extends AbstractTableModel {
         return 0;
     }
 
+    /**
+     * get the column name
+     * 
+     * @param col the column number
+     */
     public String getColumnName(int col) {
         return columnNames[col];
     }
 
+    /**
+     * get the value at
+     * 
+     * @param col the column number
+     * @param row the row number
+     */
     public Object getValueAt(int row, int col) {
         ResultSet CategoryResult;
         Statement s;
@@ -302,13 +352,20 @@ class CategoryListTableModel extends AbstractTableModel {
         return "";
     }
 
+    /**
+     * get the column class
+     * 
+     * @param c the colum class
+     */
     public Class getColumnClass(int c) {
         return getValueAt(0, c).getClass();
     }
 
-    /*
+    /**
      * Don't need to implement this method unless your table's
      * editable.
+     * @param col the column number
+     * @param row the row number
      */
     public boolean isCellEditable(int row, int col) {
         //Note that the data/cell address is constant,
@@ -322,6 +379,12 @@ class CategoryListTableModel extends AbstractTableModel {
         }
     }
 
+    /**
+     * 
+     * @param value object
+     * @param col the column number
+     * @param row the row number
+     */
     public void setValueAt(Object value, int row, int col) {
         String SQLString = "";
 
@@ -347,6 +410,11 @@ class CategoryListTableModel extends AbstractTableModel {
         }
     }
 
+    /**
+     * Delete category.
+     *
+     * @param row the row
+     */
     public void DeleteCategory(int row) {
         Statement s;
         String CategoryName;
@@ -367,6 +435,14 @@ class CategoryListTableModel extends AbstractTableModel {
         }
     }
 
+    /**
+     * Add category int.
+     *
+     * @param Name        the name
+     * @param Description the description
+     * @param budget      the budget
+     * @return the int
+     */
     public int AddCategory(String Name, String Description, float budget) {
         int ErrorCode = 0;
         PreparedStatement psInsert;
