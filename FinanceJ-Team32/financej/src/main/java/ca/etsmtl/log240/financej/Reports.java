@@ -1,5 +1,5 @@
 package ca.etsmtl.log240.financej;
-/*
+/**
  * Reports.java
  *
  * Created on March 17, 2008, 11:54 PM
@@ -14,6 +14,8 @@ import java.awt.Desktop;
 import java.net.URI;
 
 /**
+ * The type Reports.
+ *
  * @author rovitotv
  */
 public class Reports extends javax.swing.JDialog {
@@ -30,6 +32,9 @@ public class Reports extends javax.swing.JDialog {
 
     /**
      * Creates new form Reports
+     *
+     * @param parent the parent
+     * @param modal the modal
      */
     public Reports(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -37,24 +42,10 @@ public class Reports extends javax.swing.JDialog {
     }
 
     /**
-     * @param args the command line arguments
+     * Set db connection.
+     *
+     * @param DBConn the db conn
      */
-    public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(new Runnable() {
-
-            public void run() {
-                Reports dialog = new Reports(new javax.swing.JFrame(), true);
-                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
-
-                    public void windowClosing(java.awt.event.WindowEvent e) {
-                        System.exit(0);
-                    }
-                });
-                dialog.setVisible(true);
-            }
-        });
-    }
-
     public void SetDBConnection(Connection DBConn) {
         conn = DBConn;
     }
@@ -106,51 +97,54 @@ public class Reports extends javax.swing.JDialog {
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
-                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                                .addComponent(CloseButton)
-                                                .addContainerGap())
-                                        .addGroup(layout.createSequentialGroup()
-                                                .addComponent(jLabel1)
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                                .addComponent(StartDateTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 99, Short.MAX_VALUE)
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                                .addComponent(jLabel2)
-                                                .addGap(3, 3, 3)
-                                                .addComponent(EndDateTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addGap(35, 35, 35))
-                                        .addGroup(layout.createSequentialGroup()
-                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                                        .addComponent(TransactionsByCategoryButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                        .addComponent(TransactionsByAccountButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                                .addContainerGap(216, Short.MAX_VALUE))))
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(CloseButton)
+                        .addContainerGap())
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(StartDateTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 99, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel2)
+                        .addGap(3, 3, 3)
+                        .addComponent(EndDateTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(35, 35, 35))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(TransactionsByCategoryButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(TransactionsByAccountButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap(216, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
-                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                        .addComponent(jLabel1)
-                                        .addComponent(StartDateTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(jLabel2)
-                                        .addComponent(EndDateTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(54, 54, 54)
-                                .addComponent(TransactionsByAccountButton)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(TransactionsByCategoryButton)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 118, Short.MAX_VALUE)
-                                .addComponent(CloseButton)
-                                .addGap(20, 20, 20))
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(StartDateTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2)
+                    .addComponent(EndDateTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(54, 54, 54)
+                .addComponent(TransactionsByAccountButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(TransactionsByCategoryButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 118, Short.MAX_VALUE)
+                .addComponent(CloseButton)
+                .addGap(20, 20, 20))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+    /**
+     *
+     * @param evt
+     */
     private void TransactionsByAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TransactionsByAccountButtonActionPerformed
-
+        
         try {
             TransactionAccountReport TransactionReportInstance = new TransactionAccountReport(conn, StartDateTextField.getText(), EndDateTextField.getText());
             TransactionReportInstance.Run();
@@ -165,28 +159,67 @@ public class Reports extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_TransactionsByAccountButtonActionPerformed
 
+    /**
+     *
+     * @param evt
+     */
     private void CloseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CloseButtonActionPerformed
         setVisible(false);
     }//GEN-LAST:event_CloseButtonActionPerformed
-
+    /**
+     *
+     * @param evt
+     */
     private void TransactionsByCategoryButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TransactionsByCategoryButtonActionPerformed
         try {
             TransactionCategoryReport TransactionReportInstance = new TransactionCategoryReport(conn, StartDateTextField.getText(), EndDateTextField.getText());
             TransactionReportInstance.Run();
             if (Desktop.isDesktopSupported()) {
-                Desktop desktop = Desktop.getDesktop();
-                if (desktop.isSupported(Desktop.Action.BROWSE)) {
-                    desktop.browse(new URI("file:///tmp/report.html"));
-                }
+            	Desktop desktop = Desktop.getDesktop();
+            	if (desktop.isSupported(Desktop.Action.BROWSE)) {
+					desktop.browse(new URI("file:///tmp/report.html"));
+            	}
             }
         } catch (Throwable e) {
             e.printStackTrace();
         }
 
     }//GEN-LAST:event_TransactionsByCategoryButtonActionPerformed
+
+    /**
+     * Main.
+     *
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        java.awt.EventQueue.invokeLater(new Runnable() {
+
+            public void run() {
+                Reports dialog = new Reports(new javax.swing.JFrame(), true);
+                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+
+                    public void windowClosing(java.awt.event.WindowEvent e) {
+                        System.exit(0);
+                    }
+                });
+                dialog.setVisible(true);
+            }
+        });
+    }
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton CloseButton;
+    private javax.swing.JTextField EndDateTextField;
+    private javax.swing.JTextField StartDateTextField;
+    private javax.swing.JButton TransactionsByAccountButton;
+    private javax.swing.JButton TransactionsByCategoryButton;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }
 
+/**
+ * The type Transaction account report.
+ */
 class TransactionAccountReport {
     private Connection conn = null;
     private String StartDate;
@@ -194,14 +227,23 @@ class TransactionAccountReport {
     private PrintWriter pw = null;
     private String AccountName;
 
-    public TransactionAccountReport(Connection DBConn, String StartDateParam,
-                                    String EndDateParam) {
+    /**
+     * Instantiates a new Transaction account report.
+     *
+     * @param DBConn         the db conn
+     * @param StartDateParam the start date param
+     * @param EndDateParam   the end date param
+     */
+    public TransactionAccountReport(Connection DBConn, String StartDateParam, String EndDateParam) {
         conn = DBConn;
         StartDate = StartDateParam;
         EndDate = EndDateParam;
         Run();
     }
 
+    /**
+     * Run.
+     */
     public void Run() {
         try {
             File ReportFile = new File("report.html");
@@ -212,18 +254,24 @@ class TransactionAccountReport {
             MakeReportFooter();
             pw.close();
             fw.close();
-
+         
         } catch (Throwable e) {
             e.printStackTrace();
         }
     }
 
+    /**
+     * Make report header.
+     */
     public void MakeReportHeader() {
         pw.println("<html><title>FinanceJ Transaction Report by Account</title>");
         pw.println("<h1>Transaction Report by Account</h1>");
         pw.println("<h2>Start Date:" + StartDate + " End Date:" + EndDate + "</h2>");
     }
 
+    /**
+     * Make report detail.
+     */
     public void MakeReportDetail() {
         ResultSet AccountResult;
         Statement s;
@@ -245,6 +293,9 @@ class TransactionAccountReport {
         }
     }
 
+    /**
+     * Make account detail.
+     */
     public void MakeAccountDetail() {
         ResultSet LedgerResult;
         Statement s;
@@ -263,16 +314,16 @@ class TransactionAccountReport {
                 s = conn.createStatement();
                 LedgerResult = s.executeQuery("select rec, tdate, payee, category, amount from ledger where account = '" + AccountName + "' and tdate >= '" + StartDate + "' and tdate <= '" + EndDate + "' order by id");
                 while (LedgerResult.next()) {
-                    pw.println("<tr>");
-                    pw.println("<td>" + LedgerResult.getInt(1) + "</td>");
-                    pw.println("<td>" + LedgerResult.getDate(2) + "</td>");
-                    pw.println("<td>" + LedgerResult.getString(3) + "</td>");
-                    pw.println("<td>" + LedgerResult.getString(4) + "</td>");
-                    pw.printf("<td>$%12.2f</td>", LedgerResult.getFloat(5));
-                    pw.println("</tr>");
-                    total += LedgerResult.getFloat(5);
+                  pw.println("<tr>");
+                  pw.println("<td>" + LedgerResult.getInt(1) + "</td>");
+                  pw.println("<td>" + LedgerResult.getDate(2) + "</td>");
+                  pw.println("<td>" + LedgerResult.getString(3) + "</td>");
+                  pw.println("<td>" + LedgerResult.getString(4) + "</td>");
+                  pw.printf("<td>$%12.2f</td>", LedgerResult.getFloat(5));
+                  pw.println("</tr>");
+                  total += LedgerResult.getFloat(5);
                 }
-
+                
                 pw.println("<tr>");
                 pw.printf("<td colspan=\"4\">Total</td>");
                 pw.printf("<td>$%12.2f</td>", total);
@@ -285,12 +336,18 @@ class TransactionAccountReport {
         }
     }
 
+    /**
+     * Make report footer.
+     */
     public void MakeReportFooter() {
         pw.println("</html>");
     }
-
+    
 }
 
+/**
+ * The type Transaction category report.
+ */
 class TransactionCategoryReport {
     private Connection conn = null;
     private String StartDate;
@@ -299,14 +356,24 @@ class TransactionCategoryReport {
     private String CategoryName;
     private float CategoryBudget = 0;
 
+    /**
+     * Instantiates a new Transaction category report.
+     *
+     * @param DBConn         the db conn
+     * @param StartDateParam the start date param
+     * @param EndDateParam   the end date param
+     */
     public TransactionCategoryReport(Connection DBConn, String StartDateParam,
-                                     String EndDateParam) {
+            String EndDateParam) {
         conn = DBConn;
         StartDate = StartDateParam;
         EndDate = EndDateParam;
         Run();
     }
 
+    /**
+     * Run.
+     */
     public void Run() {
         try {
             File ReportFile = new File("report.html");
@@ -317,18 +384,24 @@ class TransactionCategoryReport {
             MakeReportFooter();
             pw.close();
             fw.close();
-
+         
         } catch (Throwable e) {
             e.printStackTrace();
         }
     }
 
+    /**
+     * Make report header.
+     */
     public void MakeReportHeader() {
         pw.println("<html><title>FinanceJ Transaction Report by Category</title>");
         pw.println("<h1>Transaction Report by Category</h1>");
         pw.println("<h2>Start Date:" + StartDate + " End Date:" + EndDate + "</h2>");
     }
 
+    /**
+     * Make report detail.
+     */
     public void MakeReportDetail() {
         ResultSet AccountResult;
         Statement s;
@@ -351,6 +424,9 @@ class TransactionCategoryReport {
         }
     }
 
+    /**
+     * Make account detail.
+     */
     public void MakeAccountDetail() {
         ResultSet LedgerResult;
         Statement s;
@@ -369,16 +445,16 @@ class TransactionCategoryReport {
                 s = conn.createStatement();
                 LedgerResult = s.executeQuery("select rec, tdate, payee, account, amount from ledger where category = '" + CategoryName + "' and tdate >= '" + StartDate + "' and tdate <= '" + EndDate + "' order by id");
                 while (LedgerResult.next()) {
-                    pw.println("<tr>");
-                    pw.println("<td>" + LedgerResult.getInt(1) + "</td>");
-                    pw.println("<td>" + LedgerResult.getDate(2) + "</td>");
-                    pw.println("<td>" + LedgerResult.getString(3) + "</td>");
-                    pw.println("<td>" + LedgerResult.getString(4) + "</td>");
-                    pw.printf("<td>$%12.2f</td>", LedgerResult.getFloat(5));
-                    pw.println("</tr>");
-                    total += LedgerResult.getFloat(5);
+                  pw.println("<tr>");
+                  pw.println("<td>" + LedgerResult.getInt(1) + "</td>");
+                  pw.println("<td>" + LedgerResult.getDate(2) + "</td>");
+                  pw.println("<td>" + LedgerResult.getString(3) + "</td>");
+                  pw.println("<td>" + LedgerResult.getString(4) + "</td>");
+                  pw.printf("<td>$%12.2f</td>", LedgerResult.getFloat(5));
+                  pw.println("</tr>");
+                  total += LedgerResult.getFloat(5);
                 }
-
+                
                 pw.println("<tr>");
                 pw.printf("<td colspan=\"2\">Budget</td>");
                 pw.printf("<td>$%12.2f</td>", CategoryBudget);
@@ -393,9 +469,12 @@ class TransactionCategoryReport {
         }
     }
 
+    /**
+     * Make report footer.
+     */
     public void MakeReportFooter() {
         pw.println("</html>");
     }
-
+    
 }
 

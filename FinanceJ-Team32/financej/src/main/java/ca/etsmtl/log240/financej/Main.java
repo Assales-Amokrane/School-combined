@@ -1,15 +1,15 @@
 package ca.etsmtl.log240.financej;
 
-/*
-starter class that contains a main will start the whole program
+/**
+ * The type Main.
  */
-class Main {
-    /*
-    executable main of the class that will start the whole program
+public class Main {
+    /**
+     * The entry point of application.
+     *
+     * @param args the input arguments
      */
-    public static void main(final String[] args) {
-        //code temporaire
-        //System.out.println("Hello world!");
-        java.awt.EventQueue.invokeLater(() -> new Login().initLogin());
+    public static void main(String[] args) {
+        System.out.println("Hello world!");
     }
 }
