@@ -83,10 +83,10 @@ public class Login extends javax.swing.JFrame {
                 String un = scanner.next();
                 String pass = scanner.next();
 
-                System.out.println(un);
-                System.out.println(pass);
+                System.out.println("scanned username:"+un);
+                System.out.println("scanned password:"+pass);
 
-                if (username.trim().equals(un.trim()) && password.trim().equals(
+                if (username.equals(un.trim()) && password.equals(
                         pass.trim())) {
                     JOptionPane.showMessageDialog(frame, "Login successful!");
                     financeJ = new FinanceJ(filename);

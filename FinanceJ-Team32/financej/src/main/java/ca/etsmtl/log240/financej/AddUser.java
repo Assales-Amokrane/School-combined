@@ -124,8 +124,8 @@ public class AddUser extends javax.swing.JFrame {
                              String password){
         try{
             FileWriter fw = new FileWriter(filename, true);
-            fw.write(""+username+", " +password);
-            fw.write(System.getProperty("line.separator"));
+            fw.write(username+", " +password+", ");
+
             fw.flush();
             fw.close();
             JOptionPane.showMessageDialog(frame, "User registration " +
