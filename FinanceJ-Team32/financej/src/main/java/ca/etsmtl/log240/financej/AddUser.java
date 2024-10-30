@@ -44,8 +44,8 @@ public class AddUser extends javax.swing.JFrame {
 
         // Password label and password field
         JLabel passLabel = new JLabel("Password:");
-        JPasswordField passText = new JPasswordField(20);
-        passText.setEchoChar('*'); // Sets the password field to blur the text
+        JTextField passText = new JTextField(20);
+
 
         // Checkboxes to decide the type of user to be added
 
@@ -89,7 +89,7 @@ public class AddUser extends javax.swing.JFrame {
         registerButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String username = userText.getText();
-                String password = new String(passText.getPassword());
+                String password = passText.getText();
 
                 String filename = ".TXT";
 
@@ -123,10 +123,10 @@ public class AddUser extends javax.swing.JFrame {
     public void register(JFrame frame, String filename, String username,
                              String password){
         try{
-
             FileWriter fw = new FileWriter(filename, true);
-            fw.write(""+username+","+password);
-            fw.write(System.lineSeparator());
+            fw.write(""+username+", " +password);
+            fw.write(System.getProperty("line.separator"));
+            fw.flush();
             fw.close();
             JOptionPane.showMessageDialog(frame, "User registration " +
                     "successful!");

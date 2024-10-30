@@ -75,7 +75,7 @@ public class Login extends javax.swing.JFrame {
         try {
             FileReader fr = new FileReader(filename);
             Scanner scanner = new Scanner(fr);
-            scanner.useDelimiter(",");
+            scanner.useDelimiter(", | \n");
 
 
 
@@ -83,6 +83,8 @@ public class Login extends javax.swing.JFrame {
                 String un = scanner.next();
                 String pass = scanner.next();
 
+                System.out.println(un);
+                System.out.println(pass);
 
                 if (username.trim().equals(un.trim()) && password.trim().equals(
                         pass.trim())) {
