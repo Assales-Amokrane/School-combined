@@ -9,6 +9,7 @@ class Main {
      */
     public static void main(final String[] args) {
         //code temporaire
-        System.out.println("Hello world!");
+        //System.out.println("Hello world!");
+        java.awt.EventQueue.invokeLater(() -> new Login().initLogin());
     }
 }

@@ -1,6 +1,6 @@
 ----------------------------------------------------------------
-Tue Oct 29 16:27:40 EDT 2024:
-Booting Derby version The Apache Software Foundation - Apache Derby - 10.11.1.1 - (1616546): instance a816c00e-0192-d9f6-71b7-00000da16ef8 
+Wed Oct 30 03:50:53 EDT 2024:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.11.1.1 - (1616546): instance a816c00e-0192-dc67-f4ae-00000d3ac748 
 on database directory C:\Users\Admin\OneDrive\Documents\GitHub\FinanceJ-Team32\financej\FinanceJDB with class loader sun.misc.Launcher$AppClassLoader@18b4aac2 
 Loaded from file:/C:/Users/Admin/.m2/repository/org/apache/derby/derby/10.11.1.1/derby-10.11.1.1.jar
 java.vendor=Amazon.com Inc.
@@ -12,8 +12,8 @@ os.version=10.0
 derby.system.home=null
 Database Class Loader started - derby.database.classpath=''
 ----------------------------------------------------------------
-Tue Oct 29 16:27:57 EDT 2024: Shutting down Derby engine
+Wed Oct 30 03:51:27 EDT 2024: Shutting down Derby engine
 ----------------------------------------------------------------
-Tue Oct 29 16:27:57 EDT 2024:
-Shutting down instance a816c00e-0192-d9f6-71b7-00000da16ef8 on database directory C:\Users\Admin\OneDrive\Documents\GitHub\FinanceJ-Team32\financej\FinanceJDB with class loader sun.misc.Launcher$AppClassLoader@18b4aac2 
+Wed Oct 30 03:51:27 EDT 2024:
+Shutting down instance a816c00e-0192-dc67-f4ae-00000d3ac748 on database directory C:\Users\Admin\OneDrive\Documents\GitHub\FinanceJ-Team32\financej\FinanceJDB with class loader sun.misc.Launcher$AppClassLoader@18b4aac2 
 ----------------------------------------------------------------

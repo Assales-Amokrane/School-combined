@@ -13,10 +13,6 @@ public class Login extends javax.swing.JFrame {
 
     private FinanceJ financeJ;
 
-    private void initComponents() {
-        financeJ = new FinanceJ();
-        financeJ.setVisible(false);
-    }
 
     public void initLogin(){
         JFrame frame = new JFrame("Login");
@@ -44,8 +40,6 @@ public class Login extends javax.swing.JFrame {
         panel.add(passLabel);
         panel.add(passText);
 
-        initComponents();
-
         // Login button
         JButton loginButton = new JButton("Login");
         loginButton.addActionListener(new ActionListener() {
@@ -53,53 +47,59 @@ public class Login extends javax.swing.JFrame {
                 String username = userText.getText();
                 String password = new String(passText.getPassword());
 
-                authenticate(frame, "admin.TXT", username, password);
-                authenticate(frame, "users.TXT", username, password);
+                boolean b = false;
+
+                b=authenticate(frame, "admin.TXT", username, password);
+                b=authenticate(frame, "usersPlus.TXT", username, password);
+                b=authenticate(frame, "usersNormal.TXT", username, password);
+
+                if(!b){
+                    JOptionPane.showMessageDialog(frame, "Invalid username or password.");
+                }
             }
         });
 
         // Add the panel and button to the frame
         frame.add(panel, BorderLayout.CENTER);
         frame.add(loginButton, BorderLayout.SOUTH);
+        frame.setResizable(false);
+        frame.setLocationRelativeTo(null);
 
         frame.setVisible(true);
     }
 
-    public void authenticate(JFrame frame, String filename, String username,
+    public boolean authenticate(JFrame frame, String filename, String username,
                              String password){
+
+        boolean b = false;
         try {
             FileReader fr = new FileReader(filename);
             Scanner scanner = new Scanner(fr);
             scanner.useDelimiter(",");
 
-            boolean b = false;
 
-            System.out.println(username);
-            System.out.println(password);
 
             while (scanner.hasNext()) {
                 String un = scanner.next();
                 String pass = scanner.next();
-                System.out.println(un);
-                System.out.println(pass);
 
-                if (username.trim().equals(un.trim().replaceAll("\n", ""
-                )) && password.trim().equals(
-                        pass.trim().replaceAll("\n", ""))) {
+
+                if (username.trim().equals(un.trim()) && password.trim().equals(
+                        pass.trim())) {
                     JOptionPane.showMessageDialog(frame, "Login successful!");
+                    financeJ = new FinanceJ(filename);
                     financeJ.setVisible(true);
                     scanner.close();
                     b = true;
                     frame.dispose();
                 }
             }
-            if(!b){
-                JOptionPane.showMessageDialog(frame, "Invalid username or password.");
-            }
 
         } catch (FileNotFoundException ex) {
+            JOptionPane.showMessageDialog(frame, "An error occured.");
             throw new RuntimeException(ex);
         }
+        return b;
     }
 
 
