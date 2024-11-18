@@ -27,7 +27,7 @@ public class FinanceJ extends javax.swing.JFrame {
     private Ledger LedgerDialog;
     private Reports ReportsDialog;
     private AccountTotalTableModel dataModel;
-    //private AddUser AddUserDialog;
+    private AddUser AddUserDialog;
 
 
 
@@ -382,7 +382,7 @@ public class FinanceJ extends javax.swing.JFrame {
 
     private void AddUserButtonActionPerformed(java.awt.event.ActionEvent evt) {
         //GEN-FIRST:event_AddUserButtonActionPerformed
-        AddUser AddUserDialog = AddUser.getInstance();
+        AddUserDialog = new AddUser();
         AddUserDialog.setVisible(true);
     }//GEN-LAST:event_AddUserButtonActionPerformed
 

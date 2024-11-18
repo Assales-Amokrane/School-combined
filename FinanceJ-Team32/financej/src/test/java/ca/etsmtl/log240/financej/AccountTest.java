@@ -24,7 +24,7 @@ ligne.
 
                         window.getTextBox("DESCRIPTION_TEXT_FIELD").setText("Savings");
                         window.getButton("Add Account").click();
-                        assertEquals(accountsTable.getRowCount(), initialRowCount+1);
+                        assertEquals(accountsTable.getRowCount(), initialRowCount + 1);
                         // supprimer le compte cree precedemment en cherchant le nom
                         accountsTable.selectRowsWithText(0, "Jo Bleault");
                         window.getButton("Delete Account").click();

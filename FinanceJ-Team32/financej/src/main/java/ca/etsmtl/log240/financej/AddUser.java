@@ -14,19 +14,15 @@ import java.io.*;
 
 public class AddUser extends javax.swing.JFrame {
 
-    private static AddUser instance = new AddUser();
 
-    private AddUser() {
+    public AddUser() {
         initComponents();
     }
 
-    public static AddUser getInstance() {
-        return instance;
-    }
 
     public void initComponents() {
         JFrame frame = new JFrame("Add User");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setSize(400, 200);
         frame.setLayout(new BorderLayout());
 
@@ -104,12 +100,6 @@ public class AddUser extends javax.swing.JFrame {
             }
         });
 
-        JButton close = new JButton("Close");
-        registerButton.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                instance.dispose();
-            }
-        });
 
         // Add the panel and button to the frame
         frame.add(panel, BorderLayout.CENTER);
@@ -139,7 +129,7 @@ public class AddUser extends javax.swing.JFrame {
 
 
     public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(() -> getInstance());
+        java.awt.EventQueue.invokeLater(() -> new AddUser().setVisible(true));
     }
 }
 
