@@ -50,6 +50,7 @@ public class Account extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+
         CloseButton = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         AccountListTable = new javax.swing.JTable();
@@ -58,6 +59,9 @@ public class Account extends javax.swing.JDialog {
         AddAccountButton = new javax.swing.JButton();
         NameTextField = new javax.swing.JTextField();
         DescriptionTextField = new javax.swing.JTextField();
+        NameTextField.setName("NAME_TEXT_FIELD"); // pour tests automatises
+        DescriptionTextField.setName("DESCRIPTION_TEXT_FIELD"); // pour tests
+        // automatises
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
 

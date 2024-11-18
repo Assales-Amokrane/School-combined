@@ -83,8 +83,8 @@ public class Login extends javax.swing.JFrame {
                 String un = scanner.next();
                 String pass = scanner.next();
 
-                System.out.println("scanned username:"+un);
-                System.out.println("scanned password:"+pass);
+                //System.out.println("scanned username:"+un);
+                //System.out.println("scanned password:"+pass);
 
                 if (username.equals(un.trim()) && password.equals(
                         pass.trim())) {
