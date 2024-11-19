@@ -1,8 +1,6 @@
 package ca.etsmtl.log240.financej;
 
-import javax.swing.JButton;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
+import javax.swing.*;
 
 import org.uispec4j.*;
 import org.uispec4j.interception.MainClassAdapter;
@@ -17,6 +15,7 @@ public abstract class FinancejAbstractTest extends UISpecTestCase {
     protected Button exitButton;
 
     protected Class<JTextField> textfield;
+    protected Class<JComboBox<String>> combobox;
 
     static {
         UISpec4J.init();
