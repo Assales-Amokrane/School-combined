@@ -29,8 +29,6 @@ public abstract class FinancejAbstractTest extends UISpecTestCase {
 
         textfield = JTextField.class;
 
-        login(window);
-
         ledgerTable = window.getTable();
         ledgerButton = window.getButton("Ledger");
         categoriesButton = window.getButton("Categories");
@@ -42,16 +40,5 @@ public abstract class FinancejAbstractTest extends UISpecTestCase {
     protected void tearDown() throws Exception {
         exitButton.click();
         super.tearDown();
-    }
-
-    protected void login(Window window) throws Exception {
-        JButton loginButton = window.findSwingComponent(javax.swing.JButton.class,"login");
-        JTextField username = window.findSwingComponent(javax.swing.JTextField.class,"username");
-        JPasswordField password = window.findSwingComponent(javax.swing.JPasswordField.class,"password");
-
-        username.setText("admin");
-        password.setText("admin");
-        loginButton.doClick();
-        System.out.println("Logged in as Admin");
     }
 }
