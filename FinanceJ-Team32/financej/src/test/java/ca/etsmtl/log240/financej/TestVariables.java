@@ -28,6 +28,8 @@ public class TestVariables {
     public static final String AMOUNT_EMPTY = "";
     public static final String AMOUNT_WITH_LETTERS = "123e45";
     public static final String AMOUNT_WITH_SYMBOLS = "123,45";
+    public static final String AMOUNT_LARGE = "9999999999";
+    public static final String AMOUNT_ZERO = "00.00";
 
     // Account - Name
     public static final String ACCOUNT_NAME_VALID = "SavingsAccount";
@@ -36,6 +38,7 @@ public class TestVariables {
     public static final String ACCOUNT_NAME_TOO_LONG = "SavingsAccountWithAVeryLongNameExceedingFiftyCharacters";
     public static final String ACCOUNT_NAME_WITH_SYMBOL = "Account#1";
     public static final String ACCOUNT_NAME_DUPLICATE = "PrimaryAccount";
+    public static final String ACCOUNT_NAME_NOT_EXIST = "NonExistantAccount";
 
     // Account - Description
     public static final String ACCOUNT_DESCRIPTION_VALID = "Main savings account for emergencies.";
@@ -50,6 +53,7 @@ public class TestVariables {
     public static final String CATEGORY_NAME_TOO_LONG = "FoodExpensesWithAnOverlyLongNameExceedingFiftyCharacters";
     public static final String CATEGORY_NAME_WITH_SYMBOL = "Food@Home";
     public static final String CATEGORY_NAME_DUPLICATE = "Rent";
+    public static final String CATEGORY_NAME_NOT_EXIST = "NonExistantCategory";
 
     // Category - Description
     public static final String CATEGORY_DESCRIPTION_VALID = "Expenses related to food and dining.";
