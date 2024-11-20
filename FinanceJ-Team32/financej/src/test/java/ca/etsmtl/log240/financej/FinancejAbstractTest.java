@@ -15,7 +15,7 @@ public abstract class FinancejAbstractTest extends UISpecTestCase {
     protected Button exitButton;
 
     protected Class<JTextField> textfield;
-    protected Class<JComboBox<String>> combobox;
+    protected Class<JComboBox> combobox;
 
     static {
         UISpec4J.init();
@@ -27,6 +27,7 @@ public abstract class FinancejAbstractTest extends UISpecTestCase {
         Window window = getMainWindow();
 
         textfield = JTextField.class;
+        combobox = JComboBox.class;
 
         ledgerTable = window.getTable();
         ledgerButton = window.getButton("Ledger");

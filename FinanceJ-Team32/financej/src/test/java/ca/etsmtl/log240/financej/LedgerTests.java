@@ -377,7 +377,7 @@ public class LedgerTests extends FinancejAbstractTest{
     }
 
     /* Account Association Tests */
-    /*
+
     public void TestLedgerEntryWithoutAccount() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
@@ -389,7 +389,7 @@ public class LedgerTests extends FinancejAbstractTest{
                 window.findSwingComponent(textfield, "amount").setText(TestVariables.AMOUNT_VALID);
 
                 // Leave account field unselected or set it to an empty value
-                window.findSwingComponent(combobox, "account_dropdown").clearSelection();
+                window.findSwingComponent(combobox, "account_dropdown").setSelectedItem(null);
                 window.getButton("add_ledger_button").click();
 
                 // Assert that the row count does not change due to missing account
@@ -399,9 +399,9 @@ public class LedgerTests extends FinancejAbstractTest{
             }
         }).run();
     }
-    */
 
-    /*
+
+
     public void TestLedgerEntryWithInvalidAccount() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
@@ -413,7 +413,7 @@ public class LedgerTests extends FinancejAbstractTest{
                 window.findSwingComponent(textfield, "amount").setText(TestVariables.AMOUNT_VALID);
 
                 // Set account to an invalid value
-                window.findSwingComponent(combobox, "account_dropdown").selectItem(TestVariables.ACCOUNT_NAME_NOT_EXIST);
+                window.findSwingComponent(combobox, "account_dropdown").setSelectedItem(TestVariables.ACCOUNT_NAME_NOT_EXIST);
                 window.getButton("add_ledger_button").click();
 
                 // Assert that the row count does not change due to invalid account
@@ -423,10 +423,10 @@ public class LedgerTests extends FinancejAbstractTest{
             }
         }).run();
     }
-    */
+
     
     /* Category Association Tests */
-    /*
+
     public void TestLedgerEntryWithoutCategory() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
@@ -438,7 +438,7 @@ public class LedgerTests extends FinancejAbstractTest{
                 window.findSwingComponent(textfield, "amount").setText(TestVariables.AMOUNT_VALID);
 
                 // Leave category field unselected or set it to an empty value
-                window.findSwingComponent(combobox, "category_dropdown").clearSelection();
+                window.findSwingComponent(combobox, "category_dropdown").setSelectedItem(null);
                 window.getButton("add_ledger_button").click();
 
                 // Assert that the row count does not change due to missing category
@@ -448,9 +448,9 @@ public class LedgerTests extends FinancejAbstractTest{
             }
         }).run();
     }
-    */
 
-    /*
+
+
     public void TestLedgerEntryWithInvalidCategory() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
@@ -462,7 +462,7 @@ public class LedgerTests extends FinancejAbstractTest{
                 window.findSwingComponent(textfield, "amount").setText(TestVariables.AMOUNT_VALID);
 
                 // Set category to an invalid value
-                window.findSwingComponent(combobox, "category_dropdown").selectItem(TestVariables.CATEGORY_NAME_NOT_EXIST);
+                window.findSwingComponent(combobox, "category_dropdown").setSelectedItem(TestVariables.CATEGORY_NAME_NOT_EXIST);
                 window.getButton("add_ledger_button").click();
 
                 // Assert that the row count does not change due to invalid category
@@ -472,7 +472,7 @@ public class LedgerTests extends FinancejAbstractTest{
             }
         }).run();
     }
-    */
+
 
     /* Deletion Tests */
 
