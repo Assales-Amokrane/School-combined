@@ -59,9 +59,10 @@ public class Account extends javax.swing.JDialog {
         AddAccountButton = new javax.swing.JButton();
         NameTextField = new javax.swing.JTextField();
         DescriptionTextField = new javax.swing.JTextField();
-        NameTextField.setName("NAME_TEXT_FIELD"); // pour tests automatises
-        DescriptionTextField.setName("DESCRIPTION_TEXT_FIELD"); // pour tests
-        // automatises
+        NameTextField.setName("name_textfield");
+        DescriptionTextField.setName("description_field");
+        AddAccountButton.setName("add_account");
+        CloseButton.setName("close");
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
 
