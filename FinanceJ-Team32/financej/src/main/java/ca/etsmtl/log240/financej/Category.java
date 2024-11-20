@@ -63,6 +63,13 @@ public class Category extends javax.swing.JDialog {
         jScrollPane1 = new javax.swing.JScrollPane();
         CategoryListTable = new javax.swing.JTable();
 
+        NameTextField.setName("name");
+        DescriptionTextField.setName("description");
+        BudgetTextField.setName("budget");
+        AddCategoryButton.setText("add_category_button");
+        DeleteCategoryButton.setText("delete_button");
+        CloseButton.setText("close_button");
+
         setTitle("Categories");
 
         CloseButton.setText("Close");

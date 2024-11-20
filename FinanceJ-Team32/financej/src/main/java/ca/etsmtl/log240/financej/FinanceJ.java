@@ -201,16 +201,21 @@ public class FinanceJ extends javax.swing.JFrame {
 
 
         AccountButton = new javax.swing.JButton();
+        AccountButton.setName("Accounts");
         CategoriesButton = new javax.swing.JButton();
+        CategoriesButton.setName("Categories");
         AccountTotalTable = new javax.swing.JTable();
 
         TotalLabel = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
 
         ReportsButton = new javax.swing.JButton();
+        ReportsButton.setName("Reports");
         LedgerButton = new javax.swing.JButton();
+        LedgerButton.setName("Ledger");
         jScrollPane1 = new javax.swing.JScrollPane();
         ExitButton = new javax.swing.JButton();
+        ExitButton.setName("Exit");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("FinanceJ");

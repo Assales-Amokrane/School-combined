@@ -108,22 +108,29 @@ public class Ledger extends javax.swing.JDialog {
     private void initComponents() {
 
         CloseButton = new javax.swing.JButton();
+        CloseButton.setName("close_button");
         jScrollPane1 = new javax.swing.JScrollPane();
         LedgerTable = new javax.swing.JTable();
         jPanel1 = new javax.swing.JPanel();
         AddTransactionButton = new javax.swing.JButton();
+        AddTransactionButton.setName("add_ledger_button");
         jLabel2 = new javax.swing.JLabel();
         DateTextField = new javax.swing.JTextField();
+        DateTextField.setName("date");
         jLabel3 = new javax.swing.JLabel();
         DescriptionTextField = new javax.swing.JTextField();
+        DescriptionTextField.setName("description");
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         AmountTextField = new javax.swing.JTextField();
+        AmountTextField.setName("amount");
         jLabel6 = new javax.swing.JLabel();
         PayeeTextField = new javax.swing.JTextField();
+        PayeeTextField.setName("payee");
         RecCheckBox = new javax.swing.JCheckBox();
         CategoryComboBox = new javax.swing.JComboBox();
         DeleteTransactionButton = new javax.swing.JButton();
+        DeleteTransactionButton.setName("delete_button");
         AccountsComboBox = new javax.swing.JComboBox();
         jLabel1 = new javax.swing.JLabel();
         TotalLabel = new javax.swing.JLabel();
