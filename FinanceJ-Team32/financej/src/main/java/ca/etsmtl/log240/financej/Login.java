@@ -28,10 +28,12 @@ public class Login extends javax.swing.JFrame {
         // Username label and text field
         JLabel userLabel = new JLabel("Username:");
         JTextField userText = new JTextField(20);
+        userText.setName("username");
 
         // Password label and password field
         JLabel passLabel = new JLabel("Password:");
         JPasswordField passText = new JPasswordField(20);
+        passText.setName("password");
         passText.setEchoChar('*'); // Sets the password field to blur the text
 
         // Add components to the panel
@@ -42,6 +44,7 @@ public class Login extends javax.swing.JFrame {
 
         // Login button
         JButton loginButton = new JButton("Login");
+        loginButton.setName("login");
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String username = userText.getText();
