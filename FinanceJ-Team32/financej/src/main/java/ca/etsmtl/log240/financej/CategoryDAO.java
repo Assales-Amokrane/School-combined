@@ -7,7 +7,7 @@ import java.sql.SQLException;
 
 class CategoryDAO {
     private final DerbyUtils db = DerbyUtils.getInstance();
-    private Connection conn = db.getConnection();
+    private Connection conn = db.getConn();
 
     public boolean add(String name, String description, float budget) {
         PreparedStatement psInsert;
@@ -73,6 +73,7 @@ class CategoryDAO {
             System.out.println(" . . . exception thrown: in CategoryTableModel DeleteAccount");
             e.printStackTrace();
         }
+        return false;
     }
 
     public Object read(int row, int col) {
@@ -100,6 +101,7 @@ class CategoryDAO {
             System.out.println("Error in CategoryListTableModel.getValueAt");
             e.printStackTrace();
         }
+        return "";
     }
 
     public int count() {
@@ -117,6 +119,7 @@ class CategoryDAO {
             e.printStackTrace();
             return 0;
         }
+        return 0;
     }
 
     public boolean checkDbConnection() {
