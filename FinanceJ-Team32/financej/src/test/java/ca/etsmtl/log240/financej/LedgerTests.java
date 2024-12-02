@@ -241,7 +241,7 @@ public class LedgerTests extends FinancejAbstractTest{
     
     /* Description Validation Tests */
 
-    public void TestEmptyDescription() throws Exception {
+    public void testEmptyDescription() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -260,7 +260,7 @@ public class LedgerTests extends FinancejAbstractTest{
         }).run();
     }
 
-    public void TestShortDescription() throws Exception {
+    public void testShortDescription() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -279,7 +279,7 @@ public class LedgerTests extends FinancejAbstractTest{
         }).run();
     }
 
-    public void TestLongDescription() throws Exception {
+    public void testLongDescription() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -300,7 +300,7 @@ public class LedgerTests extends FinancejAbstractTest{
 
     /* Amount Validation Tests */
 
-    public void TestEmptyAmount() throws Exception {
+    public void testEmptyAmount() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -319,7 +319,7 @@ public class LedgerTests extends FinancejAbstractTest{
         }).run();
     }
 
-    public void TestAmountWithLetters() throws Exception {
+    public void testAmountWithLetters() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -338,7 +338,7 @@ public class LedgerTests extends FinancejAbstractTest{
         }).run();
     }
 
-    public void TestAmountWithInvalidSymbols() throws Exception {
+    public void testAmountWithInvalidSymbols() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -357,7 +357,7 @@ public class LedgerTests extends FinancejAbstractTest{
         }).run();
     }
 
-    public void TestAmountValidFormat() throws Exception {
+    public void testAmountValidFormat() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -378,7 +378,7 @@ public class LedgerTests extends FinancejAbstractTest{
 
     /* Account Association Tests */
 
-    public void TestLedgerEntryWithoutAccount() throws Exception {
+    public void testLedgerEntryWithoutAccount() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -402,7 +402,7 @@ public class LedgerTests extends FinancejAbstractTest{
 
 
 
-    public void TestLedgerEntryWithInvalidAccount() throws Exception {
+    public void testLedgerEntryWithInvalidAccount() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -427,7 +427,7 @@ public class LedgerTests extends FinancejAbstractTest{
     
     /* Category Association Tests */
 
-    public void TestLedgerEntryWithoutCategory() throws Exception {
+    public void testLedgerEntryWithoutCategory() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -451,7 +451,7 @@ public class LedgerTests extends FinancejAbstractTest{
 
 
 
-    public void TestLedgerEntryWithInvalidCategory() throws Exception {
+    public void testLedgerEntryWithInvalidCategory() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -476,7 +476,7 @@ public class LedgerTests extends FinancejAbstractTest{
 
     /* Deletion Tests */
 
-    public void TestDeleteLedgerEntry() throws Exception {
+    public void testDeleteLedgerEntry() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -503,7 +503,7 @@ public class LedgerTests extends FinancejAbstractTest{
         }).run();
     }
 
-    public void TestDeleteAllLedgerEntries() throws Exception {
+    public void testDeleteAllLedgerEntries() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -531,7 +531,7 @@ public class LedgerTests extends FinancejAbstractTest{
         }).run();
     }
 
-    public void TestDeleteNonExistentEntry() throws Exception {
+    public void testDeleteNonExistentEntry() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -550,7 +550,7 @@ public class LedgerTests extends FinancejAbstractTest{
 
     /* Edge Case Tests */
 
-    public void TestLargeAmount() throws Exception {
+    public void testLargeAmount() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -570,7 +570,7 @@ public class LedgerTests extends FinancejAbstractTest{
         }).run();
     }
 
-    public void TestZeroAmount() throws Exception {
+    public void testZeroAmount() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
@@ -590,7 +590,7 @@ public class LedgerTests extends FinancejAbstractTest{
         }).run();
     }
 
-    public void TestMultipleLedgerEntries() throws Exception {
+    public void testMultipleLedgerEntries() throws Exception {
         WindowInterceptor.init(ledgerButton.triggerClick()).process(new WindowHandler() {
             public Trigger process(Window window) {
                 ledgerTable = window.getTable();
