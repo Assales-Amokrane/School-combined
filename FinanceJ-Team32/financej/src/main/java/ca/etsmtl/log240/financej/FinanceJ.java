@@ -23,7 +23,7 @@ public class FinanceJ extends javax.swing.JFrame {
     private static String connectionURL = "jdbc:derby:" + dbName + ";create=true";
     private static Connection conn = null;
     private Account AccountDialog;
-    private Category CategoryDialog;
+    private CategoryDialog CategoryDialog;
     private Ledger LedgerDialog;
     private Reports ReportsDialog;
     private AccountTotalTableModel dataModel;
@@ -175,9 +175,8 @@ public class FinanceJ extends javax.swing.JFrame {
         AccountDialog.setVisible(false);
         AccountDialog.SetDBConnection(conn);
 
-        CategoryDialog = new Category(this, true);
+        CategoryDialog = new CategoryDialog(this, true);
         CategoryDialog.setVisible(false);
-        CategoryDialog.SetDBConnection(conn);
 
         dataModel = new AccountTotalTableModel(conn);
         AccountTotalTable.setModel(dataModel);
