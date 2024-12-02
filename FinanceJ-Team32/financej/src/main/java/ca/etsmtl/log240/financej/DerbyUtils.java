@@ -15,7 +15,7 @@ public class DerbyUtils {
     private static String connectionURL = "jdbc:derby:" + dbName + ";create=true";
     private static Connection conn = null;
 
-    private DerbyUtils instance = new DerbyUtils();
+    private static DerbyUtils instance = new DerbyUtils();
 
     private DerbyUtils(){
         LoadDBDriver();
@@ -23,7 +23,7 @@ public class DerbyUtils {
         CreateDBTables();
     }
 
-    public DerbyUtils getInstance(){
+    public static DerbyUtils getInstance(){
         return instance;
     }
 
@@ -171,7 +171,7 @@ public class DerbyUtils {
         }
     }  //  END SQLExceptionPrint
 
-    public static Connection getConn(){
+    public Connection getConn(){
         return conn;
     }
 

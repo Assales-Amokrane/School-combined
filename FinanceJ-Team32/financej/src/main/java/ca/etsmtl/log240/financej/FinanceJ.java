@@ -28,6 +28,7 @@ public class FinanceJ extends javax.swing.JFrame {
     private Reports ReportsDialog;
     private AccountTotalTableModel dataModel;
     private AddUser AddUserDialog;
+    private DerbyUtils utils = DerbyUtils.getInstance();
 
 
 
@@ -164,26 +165,26 @@ public class FinanceJ extends javax.swing.JFrame {
 
         LedgerDialog = new Ledger(this, true);
         LedgerDialog.setVisible(false);
-        LedgerDialog.SetDBConnection(getinstance.getConn());
+        LedgerDialog.SetDBConnection(utils.getConn());
 
         ReportsDialog = new Reports(this, true);
         ReportsDialog.setVisible(false);
-        ReportsDialog.SetDBConnection(conn);
+        ReportsDialog.SetDBConnection(utils.getConn());
 
 
         AccountDialog = new Account(this, true);
         AccountDialog.setVisible(false);
-        AccountDialog.SetDBConnection(conn);
+        AccountDialog.SetDBConnection(utils.getConn());
 
         CategoryDialog = new Category(this, true);
         CategoryDialog.setVisible(false);
-        CategoryDialog.SetDBConnection(conn);
+        CategoryDialog.SetDBConnection(utils.getConn());
 
-        dataModel = new AccountTotalTableModel(conn);
+        dataModel = new AccountTotalTableModel(utils.getConn());
         AccountTotalTable.setModel(dataModel);
         AccountTotalTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        UpdateTotal(TotalLabel);
+        utils.UpdateTotal(TotalLabel);
     }
 
     /**
@@ -370,7 +371,7 @@ public class FinanceJ extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
-        ShutdownDB();
+        DerbyUtils.ShutdownDB();
     }//GEN-LAST:event_formWindowClosing
 
     private void ExitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExitButtonActionPerformed
@@ -378,7 +379,7 @@ public class FinanceJ extends javax.swing.JFrame {
     }//GEN-LAST:event_ExitButtonActionPerformed
 
     private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
-        ShutdownDB();
+        DerbyUtils.ShutdownDB();
     }//GEN-LAST:event_formWindowClosed
 
     private void AccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountButtonActionPerformed
@@ -404,7 +405,7 @@ public class FinanceJ extends javax.swing.JFrame {
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
         // refreshes the window
         dataModel.fireTableDataChanged();
-        UpdateTotal(TotalLabel);
+        utils.UpdateTotal(TotalLabel);
     }//GEN-LAST:event_formWindowActivated
 
     private void ReportsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ReportsButtonActionPerformed
