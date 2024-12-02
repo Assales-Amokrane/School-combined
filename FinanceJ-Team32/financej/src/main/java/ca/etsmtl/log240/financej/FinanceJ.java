@@ -22,14 +22,12 @@ public class FinanceJ extends javax.swing.JFrame {
     // define the Derby connection URL to use 
     private static String connectionURL = "jdbc:derby:" + dbName + ";create=true";
     private static Connection conn = null;
-    private Account AccountDialog;
+    private AccountDialog AccountDialog;
     private Category CategoryDialog;
     private Ledger LedgerDialog;
     private Reports ReportsDialog;
     private AccountTotalTableModel dataModel;
     private AddUser AddUserDialog;
-
-
 
     public static void LoadDBDriver() {
         try {
@@ -171,9 +169,8 @@ public class FinanceJ extends javax.swing.JFrame {
         ReportsDialog.SetDBConnection(conn);
 
 
-        AccountDialog = new Account(this, true);
+        AccountDialog = new AccountDialog(this, true);
         AccountDialog.setVisible(false);
-        AccountDialog.SetDBConnection(conn);
 
         CategoryDialog = new Category(this, true);
         CategoryDialog.setVisible(false);
@@ -546,4 +543,3 @@ class AccountTotalTableModel extends AbstractTableModel {
     }
 
 }
-
