@@ -8,7 +8,7 @@ import java.sql.Statement;
 class AccountDAO {
 
     private final DerbyUtils db = DerbyUtils.getInstance();
-    private Connection conn = db.getConnection();
+    private Connection conn = db.getConn();
 
     public boolean update(Object value, int row, int col) {
         String SQLString;
