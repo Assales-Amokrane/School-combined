@@ -1,5 +1,5 @@
-from daos.user_dao import UserDAO
-from models.user import User
+from src.daos.user_dao import UserDAO
+from src.models.user import User
 
 dao = UserDAO()
 
