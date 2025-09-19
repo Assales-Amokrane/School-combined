@@ -3,6 +3,7 @@ User DAO (Data Access Object)
 SPDX - License - Identifier: LGPL - 3.0 - or -later
 Auteurs : Gabriel C. Ullmann, Fabio Petrillo, 2025
 """
+
 import os
 from dotenv import load_dotenv
 import mysql.connector
@@ -42,16 +43,42 @@ class UserDAO:
 
     def update(self, user):
         """ Update given user in MySQL """
-        pass
+        if not hasattr(user, "id") or user.id is None:
+            raise ValueError("User.id est requis pour UPDATE")
+        try:
+            self.cursor.execute(
+                "UPDATE users SET name=%s, email=%s WHERE id=%s",
+                (user.name, user.email, user.id),
+            )
+            self.conn.commit()
+            return self.cursor.rowcount  # 1 si modifié, 0 si aucun match
+        except mysql.connector.IntegrityError:
+            self.conn.rollback()
+            raise
+        except mysql.connector.Error:
+            self.conn.rollback()
+            raise
 
     def delete(self, user_id):
         """ Delete user from MySQL with given user ID """
-        pass
+        try:
+            self.cursor.execute("DELETE FROM users WHERE id=%s", (user_id,))
+            self.conn.commit()
+            return self.cursor.rowcount
+        except mysql.connector.Error:
+            self.conn.rollback()
+            raise
 
     def delete_all(self): #optional
         """ Empty users table in MySQL """
-        pass
-        
+        try:
+            self.cursor.execute("DELETE FROM users")
+            self.conn.commit()
+            return self.cursor.rowcount
+        except mysql.connector.Error:
+            self.conn.rollback()
+            raise
+
     def close(self):
         self.cursor.close()
         self.conn.close()
