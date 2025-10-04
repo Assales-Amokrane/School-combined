@@ -3,6 +3,7 @@ Product (read-only model)
 SPDX - License - Identifier: LGPL - 3.0 - or -later
 Auteurs : Gabriel C. Ullmann, Fabio Petrillo, 2025
 """
+from sqlalchemy import func
 
 from db import get_sqlalchemy_session
 from stocks.models.product import Product
@@ -23,17 +24,14 @@ def get_stock_by_id(product_id):
 def get_stock_for_all_products():
     """Get stock quantity for all products"""
     session = get_sqlalchemy_session()
-    # TODO: ajoutez un join avec Product
-    results = session.query(
-        Stock.product_id,
-        Stock.quantity,
-    ).all()
+    # TODO: ajoutez un join avec Product pour récupérer nom, SKU et prix
+    results = session.query(Stock.product_id, Stock.quantity, Product.name, Product.sku, Product.price).join(Product).all()
     stock_data = []
     for row in results:
         stock_data.append({
-            'Article': row.product_id,
-            'Numéro SKU': '',
-            'Prix unitaire': 0,
+            'Article': row.name,
+            'Numéro SKU': row.sku,
+            'Prix unitaire': float(row.price),
             'Unités en stock': int(row.quantity),
         })
     

@@ -14,7 +14,7 @@ def add_product(name: str, sku: str, price: float):
     
     session = get_sqlalchemy_session()
 
-    try: 
+    try:
         new_product = Product(name=name, sku=sku, price=price)
         session.add(new_product)
         session.flush() 
@@ -22,6 +22,7 @@ def add_product(name: str, sku: str, price: float):
         return new_product.id
     except Exception as e:
         session.rollback()
+        print("Error adding product:", e)
         raise e
     finally:
         session.close()

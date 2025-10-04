@@ -19,8 +19,8 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: labo03_db
-      MYSQL_USER: labo03
-      MYSQL_PASSWORD: labo03
+      MYSQL_USER: user
+      MYSQL_PASSWORD: pass
     networks:
       - labo03-network
     ports:

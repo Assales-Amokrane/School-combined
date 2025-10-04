@@ -25,14 +25,40 @@ def test_stock_flow(client):
     response = client.post('/products',
                           data=json.dumps(product_data),
                           content_type='application/json')
-    
     assert response.status_code == 201
     data = response.get_json()
     assert data['product_id'] > 0 
 
     # 2. Ajoutez 5 unités au stock de cet article (`POST /stocks`)
+    stock_data = {'product_id': data['product_id'], 'quantity': 5}
+    stock_response = client.post('/stocks',
+                               data=json.dumps(stock_data),
+                               content_type='application/json')
+    assert stock_response.status_code == 201
+
     # 3. Vérifiez le stock, votre article devra avoir 5 unités dans le stock (`GET /stocks/:id`)
+    get_stock = client.get(f'/stocks/{data["product_id"]}')
+    assert get_stock.status_code == 201
+    assert get_stock.get_json()['quantity'] == 5
+
     # 4. Faites une commande de l'article que vous avez crée, 2 unités (`POST /orders`)
+    order_payload = {
+        "user_id": 1,
+        "items": [ {"product_id": data["product_id"], "quantity": 2} ]
+    }
+    order_response = client.post('/orders',
+                                    data=json.dumps(order_payload),
+                                    content_type='application/json')
+    assert order_response.status_code == 201
+
     # 5. Vérifiez le stock encore une fois (`GET /stocks/:id`)
+    get_stock_after_order = client.get(f'/stocks/{data["product_id"]}')
+    assert get_stock_after_order.status_code == 201
+    assert get_stock_after_order.get_json()['quantity'] == 3
+
     # 6. Étape extra: supprimez la commande et vérifiez le stock de nouveau. Le stock devrait augmenter après la suppression de la commande.
-    assert "Le test n'est pas encore là" == 1
+    delete_order = client.delete(f'/orders/{order_response.get_json()["order_id"]}')
+    assert delete_order.status_code == 200
+    get_stock_after_delete = client.get(f'/stocks/{data["product_id"]}')
+    assert get_stock_after_delete.status_code == 201
+    assert get_stock_after_delete.get_json()['quantity'] == 5

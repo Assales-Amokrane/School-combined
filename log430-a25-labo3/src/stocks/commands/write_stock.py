@@ -6,6 +6,7 @@ Auteurs : Gabriel C. Ullmann, Fabio Petrillo, 2025
 from sqlalchemy import text
 from stocks.models.stock import Stock
 from db import get_redis_conn, get_sqlalchemy_session
+from stocks.models.product import Product
 
 def set_stock_for_product(product_id, quantity):
     """Set stock quantity for product in MySQL"""
@@ -29,9 +30,17 @@ def set_stock_for_product(product_id, quantity):
   
         r = get_redis_conn()
         r.hset(f"stock:{product_id}", "quantity", quantity)
+        prod = session.get(Product, int(product_id))
+        if prod:
+            r.hset(f"stock:{product_id}", mapping={
+                "name":  prod.name,
+                "sku":   prod.sku,
+                "price": str(prod.price),
+            })
         return response_message
     except Exception as e:
         session.rollback()
+        print(f"Erreur lors de la mise à jour du stock: {e}")
         raise e
     finally:
         session.close()
@@ -73,6 +82,7 @@ def update_stock_redis(order_items, operation):
     stock_keys = list(r.scan_iter("stock:*"))
     if stock_keys:
         pipeline = r.pipeline()
+        session = get_sqlalchemy_session()
         for item in order_items:
             if hasattr(item, 'product_id'):
                 product_id = item.product_id
@@ -81,6 +91,11 @@ def update_stock_redis(order_items, operation):
                 product_id = item['product_id']
                 quantity = item['quantity']
             # TODO: ajoutez plus d'information sur l'article
+            prod = session.get(Product, int(product_id))
+            if prod:
+                pipeline.hset(f"stock:{product_id}", "name", prod.name)
+                pipeline.hset(f"stock:{product_id}", "sku", prod.sku)
+                pipeline.hset(f"stock:{product_id}", "price", str(prod.price))
             current_stock = r.hget(f"stock:{product_id}", "quantity")
             current_stock = int(current_stock) if current_stock else 0
             
