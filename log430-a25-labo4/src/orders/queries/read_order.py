@@ -80,14 +80,18 @@ def get_highest_spending_users_redis():
     result = []
     try: 
         start_time = time.time()
-        # TODO: optimiser
         r = get_redis_conn()
+
+        cached = r.get("reports:highest_spending_users")
+        if cached:
+            return json.loads(cached)
+
         limit = 10
         order_keys = r.keys("order:*")
         spending = defaultdict(float)
         
         for key in order_keys:
-            order_data = r.hgetall(key)
+            order_data = decode_hash(r.hgetall(key))
             if "user_id" in order_data and "total_amount" in order_data:
                 user_id = int(order_data["user_id"])
                 total = float(order_data["total_amount"])
@@ -99,7 +103,9 @@ def get_highest_spending_users_redis():
             result.append({
                 "user_id": user[0],
                 "total_expense": round(user[1], 2)
-            })
+            })    
+        r.set("reports:highest_spending_users", json.dumps(result))
+        r.expire("reports:highest_spending_users", 60)  # invalider le cache toutes les 60s
 
     except Exception as e:
         return {'error': str(e)}
@@ -113,14 +119,18 @@ def get_best_selling_products_redis():
     result = []
     try:
         start_time = time.time()
-        # TODO: optimiser
         r = get_redis_conn()
+
+        cached = r.get("reports:best_selling_products")
+        if cached:
+            return json.loads(cached)
+
         limit = 10
         order_keys = r.keys("order:*")
         product_sales = defaultdict(int)
         
         for order_key in order_keys:
-            order_data = r.hgetall(order_key)
+            order_data = decode_hash(r.hgetall(order_key))
             if "items" in order_data:
                 try:
                     products = json.loads(order_data["items"])
@@ -139,6 +149,8 @@ def get_best_selling_products_redis():
                 "product_id": product[0],
                 "quantity_sold": product[1]
             })
+        r.set("reports:best_selling_products", json.dumps(result))
+        r.expire("reports:best_selling_products", 60)  # invalider le cache toutes les 60s
 
     except Exception as e:
         return {'error': str(e)}
@@ -154,3 +166,10 @@ def get_highest_spending_users():
 def get_best_selling_products():
     """Get report of best selling products"""
     return get_best_selling_products_redis()
+
+def decode_hash(d):
+    return {
+        (k.decode("utf-8") if isinstance(k, (bytes, bytearray)) else k):
+        (v.decode("utf-8") if isinstance(v, (bytes, bytearray)) else v)
+        for k, v in d.items()
+    }

@@ -14,49 +14,55 @@ class FlaskAPIUser(HttpUser):
     @task(1) 
     def orders(self):
         """Test POST /orders endpoint (write)"""
-        # TODO: ajoutez des IDs aléatoires de 1-3
         mock_order = {
-            "user_id": 0,
-            "items": [{"product_id": 0, "quantity": 1}] 
-        }   
+            "user_id": random.randint(1, 3),
+            "items": [{
+                "product_id": random.randint(1, 4),
+                "quantity": random.randint(1, 3)
+            }]
+        }
 
-        # Ajouter aléatoirement plusiers articles (30 % des fois)
         if random.randint(1, 10) <= 3:
-            # TODO: ajoutez des IDs aléatoires de 1-4
-            mock_order["items"].append({"product_id": 0, "quantity": 1})
-            mock_order["items"].append({"product_id": 1, "quantity": 2})
+            mock_order["items"].append({
+                "product_id": random.randint(1, 4),
+                "quantity": random.randint(1, 3)
+            })
+            mock_order["items"].append({
+                "product_id": random.randint(1, 4),
+                "quantity": random.randint(1, 3)
+            })
 
-        with self.client.post("/orders", 
-                            json=mock_order, 
-                            headers={"Content-Type": "application/json"},
-                            catch_response=True) as response:
+        with self.client.post(
+            "/orders",
+            json=mock_order,
+            headers={"Content-Type": "application/json"},
+            catch_response=True
+        ) as response:
             try:
                 data = response.json()
-                if response.status_code == 201:
-                    if "order_id" in data:
-                        response.success()
-                    else:
-                        response.failure("Aucun ID renvoyé pour la commande créée")
-                else:
-                    response.failure(f"Erreur : {response.status_code} - {data.get('error', 'Unknown error')}")
             except ValueError:
                 response.failure(f"Invalid JSON response: {response.text}")
+                return
 
-    @task(1) 
+            if response.status_code in [200, 201] and isinstance(data, dict) and "order_id" in data:
+                response.success()
+            else:
+                response.failure(f"Erreur : {response.status_code} - {getattr(data, 'get', lambda *_: 'Unknown error')('error')}")
+
+    @task(1)
     def highest_spenders(self):
         """Test GET /orders/reports/highest-spenders endpoint (read)"""
         with self.client.get("/orders/reports/highest-spenders", catch_response=True) as response:
             try:
                 data = response.json()
-                if response.status_code == 200: 
-                    if str(type(data)) == "<class 'list'>":
-                        response.success()
-                    else:
-                        response.failure("Le resultat n'est pas une liste : " + str(data))
-                else:
-                    response.failure(f"Erreur : {response.status_code} - {data.get('error', 'Unknown error')}")
             except ValueError:
                 response.failure(f"Invalid JSON response: {response.text}")
+                return
+
+            if response.status_code in [200, 201] and isinstance(data, list):
+                response.success()
+            else:
+                response.failure(f"Erreur : {response.status_code} - {getattr(data, 'get', lambda *_: 'Unknown error')('error')}")
 
     @task(1) 
     def best_sellers(self):
@@ -64,12 +70,11 @@ class FlaskAPIUser(HttpUser):
         with self.client.get("/orders/reports/best-sellers", catch_response=True) as response:
             try:
                 data = response.json()
-                if response.status_code == 200: 
-                    if str(type(data)) == "<class 'list'>":
-                        response.success()
-                    else:
-                        response.failure("Le resultat n'est pas une liste : " + str(data))
-                else:
-                    response.failure(f"Erreur : {response.status_code} - {data.get('error', 'Unknown error')}")
             except ValueError:
                 response.failure(f"Invalid JSON response: {response.text}")
+                return
+
+            if response.status_code in [200, 201] and isinstance(data, list):
+                response.success()
+            else:
+                response.failure(f"Erreur : {response.status_code} - {getattr(data, 'get', lambda *_: 'Unknown error')('error')}")
