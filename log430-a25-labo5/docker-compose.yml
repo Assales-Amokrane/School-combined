@@ -2,8 +2,11 @@ services:
   store_manager:
     build: .
     container_name: store_manager 
+    command: python -u store_manager.py
     environment:
       - PYTHONUNBUFFERED=1
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
     volumes:
       - .:/app
     ports:

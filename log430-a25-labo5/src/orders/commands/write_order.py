@@ -105,21 +105,41 @@ def modify_order(order_id: int, is_paid: bool):
         session.close()
 
 def request_payment_link(order_id, total_amount, user_id):
+    """Request payment link from payment service"""
     payment_id = 0
     payment_transaction = {
         "user_id": user_id,
         "order_id": order_id,
         "total_amount": total_amount
     }
+    API_GATEWAY_BASE = "http://api-gateway:8080"
 
     # TODO: Requête à POST /payments
-    print("")
-    response_from_payment_service = {}
+    try:
+        response_from_payment_service  = requests.post(
+            f"{API_GATEWAY_BASE}/payments-api/payments",
+            json=payment_transaction,
+            headers={"Content-Type": "application/json"},
+        )
+        logger.debug(f"Réponse du service de paiement: {response_from_payment_service.status_code}")
 
-    if True: # if response.ok
-        print(f"ID paiement: {payment_id}")
+        if response_from_payment_service.status_code == 200:
+            data = response_from_payment_service.json()
+            payment_id = data.get("payment_id")
+            if not payment_id:
+                logger.debug(f"pas de payment_id: {data}")
+                return None
 
-    return f"http://api-gateway:8080/payments-api/payments/process/{payment_id}" 
+            logger.debug(f"ID paiement: {payment_id}")
+
+            return f"{API_GATEWAY_BASE}/payments-api/payments/{payment_id}"
+
+        logger.debug(f"Erreur {response_from_payment_service.status_code}: {response_from_payment_service.text}")
+        return None
+
+    except Exception as e:
+        logger.debug(f"Erreur : {e}")
+        return None
 
 def delete_order(order_id: int):
     """Delete order in MySQL, keep Redis in sync"""
