@@ -79,7 +79,7 @@ jobs:
           echo "Skipping tests for LAB 5"
           # pytest tests/
 
-  deploy:
+  deploy: # test
     runs-on: self-hosted
     needs: test
     steps: 
