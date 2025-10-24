@@ -78,3 +78,23 @@ jobs:
         run: |
           echo "Skipping tests for LAB 5"
           # pytest tests/
+
+  deploy:
+    runs-on: self-hosted
+    needs: test
+    steps: 
+      - uses: actions/checkout@v4
+      - name: Create network
+        run: docker network create labo05-network || true
+      - name: Creer fichier .env
+        run: |
+          echo "DB_HOST=127.0.0.1" >> .env
+          echo "DB_PORT=3306" >> .env
+          echo "DB_NAME=labo05_db" >> .env
+          echo "DB_USER=labo05" >> .env
+          echo "DB_PASS=labo05" >> .env
+          echo "REDIS_HOST=127.0.0.1" >> .env
+          echo "REDIS_PORT=6379" >> .env
+          echo "REDIS_DB=0" >> .env
+      - name: Déploiement local
+        run: docker compose --env-file .env up -d --build
