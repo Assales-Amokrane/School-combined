@@ -6,6 +6,7 @@ Auteurs : Gabriel C. Ullmann, Fabio Petrillo, 2025
 from handlers.create_order_handler import CreateOrderHandler
 from handlers.create_payment_handler import CreatePaymentHandler
 from handlers.decrease_stock_handler import DecreaseStockHandler
+from handlers.increase_stock_handler import IncreaseStockHandler
 from controllers.controller import Controller
 from order_saga_state import OrderSagaState
 
@@ -18,7 +19,7 @@ class OrderSagaController(Controller):
     def __init__(self):
         """ Constructor method """
         super().__init__()
-        # NOTE: veuillez lire le commentaire de ce classe pour mieux comprendre les limitations de ce implémentation
+        # NOTE: veuillez lire le commentaire de cette classe pour mieux comprendre les limitations de cette implémentation
         self.current_saga_state = OrderSagaState.CREATING_ORDER
     
     def run(self, request):
@@ -32,11 +33,26 @@ class OrderSagaController(Controller):
 
         while self.current_saga_state is not OrderSagaState.COMPLETED:
             # TODO: vérifier TOUS les 6 états saga. Utilisez run() ou rollback() selon les besoins.
+            # no increasing stock handler is implemented, why?
+            # it's not in the labo activity also.
             if self.current_saga_state == OrderSagaState.CREATING_ORDER:
                 self.current_saga_state = self.create_order_handler.run()
             elif self.current_saga_state == OrderSagaState.DECREASING_STOCK:
-                self.increase_stock_handler = DecreaseStockHandler(order_data["items"])
+                self.decrease_stock_handler = DecreaseStockHandler(order_data["items"])
+                self.current_saga_state = self.decrease_stock_handler.run()
+            elif self.current_saga_state == OrderSagaState.INCREASING_STOCK:
+                # call alternatif :
+                # self.decrease_stock_handler = DecreaseStockHandler(order_data["items"])
+                # self.current_saga_state = self.decrease_stock_handler.rollback()
+                self.increase_stock_handler = IncreaseStockHandler(order_data["items"])
                 self.current_saga_state = self.increase_stock_handler.run()
+            elif self.current_saga_state == OrderSagaState.CREATING_PAYMENT:
+                self.decrease_stock_handler = CreatePaymentHandler(self.create_order_handler.order_id, order_data["user_id"])
+                self.current_saga_state = self.decrease_stock_handler.run()
+            elif self.current_saga_state == OrderSagaState.CANCELLING_ORDER:
+                self.is_error_occurred = True
+                self.logger.debug(f"SAGA cancelled -- finnishing")
+                self.current_saga_state = OrderSagaState.COMPLETED
             else:
                 self.is_error_occurred = True
                 self.logger.debug(f"L'état saga n'est pas valide : {self.current_saga_state}")

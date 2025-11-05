@@ -170,7 +170,7 @@ RequestsInstrumentor().instrument()
 Par exemple:
 ```yml
     {
-      "endpoint": "/store-manager-api/orders",
+      "endpoint": "/store-api/orders",
       "method": "POST",
       "input_headers": ["*"], # ajoutez cette ligne à chacun des endpoints pertinents
     }
