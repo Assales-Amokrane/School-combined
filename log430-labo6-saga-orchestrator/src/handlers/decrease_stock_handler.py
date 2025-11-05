@@ -14,7 +14,7 @@ class DecreaseStockHandler(Handler):
 
     def __init__(self, items):
         super().__init__()
-        self.items = items  # liste de dicts: {"product_id": int, "quantity": int}
+        self.items = items
 
     def _stocks_base(self) -> str:
         return f"{config.API_GATEWAY_URL}/store-api/stocks"
