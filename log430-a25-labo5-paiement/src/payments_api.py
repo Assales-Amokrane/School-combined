@@ -5,6 +5,9 @@ Auteurs : Gabriel C. Ullmann, Fabio Petrillo, 2025
 """
 from flask import Flask, request, jsonify
 from controllers.payment_controller import add_payment, process_payment, get_payment
+from logger import Logger
+log = Logger.get_instance("payments_api")
+log.info("log are ready for payments_api")
 
 app = Flask(__name__)
 
@@ -18,6 +21,7 @@ def post_add_payment():
     """Create a new payment"""
     print("Endpoint: POST /payments")
     try:
+        log.info("Received request to add payment")
         result = add_payment(request)
         return jsonify(result), 201
     except Exception as e:
