@@ -9,6 +9,21 @@ from logger import Logger
 log = Logger.get_instance("payments_api")
 log.info("log are ready for payments_api")
 
+import config
+from event_management.handler_registry import HandlerRegistry
+from handler.stock_decreased_handler import StockDecreasedHandler
+from event_management.order_event_consumer import OrderEventConsumer
+
+registry = HandlerRegistry()
+registry.register(StockDecreasedHandler())
+consumer_service = OrderEventConsumer(
+    bootstrap_servers=config.KAFKA_HOST,
+    topic=config.KAFKA_TOPIC,
+    group_id=config.KAFKA_GROUP_ID,
+    registry=registry
+)
+consumer_service.start()
+
 app = Flask(__name__)
 
 @app.route("/")
