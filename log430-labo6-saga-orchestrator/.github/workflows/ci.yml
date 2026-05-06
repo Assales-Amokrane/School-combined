@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Creer fichier .env
+        run: |
+          echo "FLASK_PORT=5123" >> .env
+          echo "API_GATEWAY_URL=http://api-gateway:8080" >> .env
+
+      - name: Run tests
+        run: |
+          echo "Skipping tests for LAB 5"
+          # pytest tests/
+
+  deploy:
+    runs-on: self-hosted
+    needs: test
+    steps: 
+      - uses: actions/checkout@v4
+      - name: Create network
+        run: docker network create labo05-network || true
+      - name: Creer fichier .env
+        run: |
+          echo "FLASK_PORT=5123" >> .env
+          echo "API_GATEWAY_URL=http://api-gateway:8080" >> .env
+      - name: Déploiement local
+        run: docker compose --env-file .env up -d --build
