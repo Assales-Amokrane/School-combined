@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+Mon Dec 02 17:57:09 EST 2024:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.11.1.1 - (1616546): instance a816c00e-0193-8997-86dc-00000e047bc8 
+on database directory C:\Users\Admin\OneDrive\Documents\GitHub\FinanceJ-Team32\financej\FinanceJDB with class loader sun.misc.Launcher$AppClassLoader@18b4aac2 
+Loaded from file:/C:/Users/Admin/.m2/repository/org/apache/derby/derby/10.11.1.1/derby-10.11.1.1.jar
+java.vendor=Amazon.com Inc.
+java.runtime.version=1.8.0_432-b06
+user.dir=C:\Users\Admin\OneDrive\Documents\GitHub\FinanceJ-Team32\financej
+os.name=Windows 10
+os.arch=amd64
+os.version=10.0
+derby.system.home=null
+Database Class Loader started - derby.database.classpath=''

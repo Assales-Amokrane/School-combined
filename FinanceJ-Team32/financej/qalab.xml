@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE qalab [<!ELEMENT qalab (summary,file*)>
+<!ATTLIST qalab version CDATA #REQUIRED>
+<!ELEMENT summary (summaryresult*)>
+<!ELEMENT file (result+)>
+<!ATTLIST file id ID #REQUIRED>
+<!ATTLIST file path CDATA #REQUIRED>
+<!ELEMENT result EMPTY>
+<!ATTLIST result date CDATA #REQUIRED>
+<!ATTLIST result statvalue CDATA #REQUIRED>
+<!ATTLIST result type CDATA #REQUIRED>
+<!ELEMENT summaryresult EMPTY>
+<!ATTLIST summaryresult date CDATA #REQUIRED>
+<!ATTLIST summaryresult statvalue CDATA #REQUIRED>
+<!ATTLIST summaryresult filecount CDATA #REQUIRED>
+<!ATTLIST summaryresult type CDATA #REQUIRED>
+]>
+<qalab version="1.1">
+    <summary>
+        <summaryresult date="2024-09-29" filecount="7" statvalue="1520" type="checkstyle"/>
+        <summaryresult date="2024-09-29" filecount="7" statvalue="131" type="pmd"/>
+        <summaryresult date="2024-10-30" filecount="7" statvalue="1283" type="checkstyle"/>
+        <summaryresult date="2024-10-30" filecount="7" statvalue="131" type="pmd"/>
+        <summaryresult date="2024-11-18" filecount="9" statvalue="1280" type="checkstyle"/>
+        <summaryresult date="2024-11-18" filecount="7" statvalue="135" type="pmd"/>
+    </summary>
+    <file id="ca_etsmtl_log240_financej_Account.java" path="ca/etsmtl/log240/financej/Account.java">
+        <result date="2024-09-29" statvalue="507" type="checkstyle"/>
+        <result date="2024-09-29" statvalue="17" type="pmd"/>
+        <result date="2024-10-30" statvalue="315" type="checkstyle"/>
+        <result date="2024-10-30" statvalue="17" type="pmd"/>
+        <result date="2024-11-18" statvalue="315" type="checkstyle"/>
+        <result date="2024-11-18" statvalue="17" type="pmd"/>
+    </file>
+    <file id="ca_etsmtl_log240_financej_Category.java" path="ca/etsmtl/log240/financej/Category.java">
+        <result date="2024-09-29" statvalue="178" type="checkstyle"/>
+        <result date="2024-09-29" statvalue="18" type="pmd"/>
+        <result date="2024-10-30" statvalue="182" type="checkstyle"/>
+        <result date="2024-10-30" statvalue="18" type="pmd"/>
+        <result date="2024-11-18" statvalue="182" type="checkstyle"/>
+        <result date="2024-11-18" statvalue="18" type="pmd"/>
+    </file>
+    <file id="ca_etsmtl_log240_financej_DBUtils.java" path="ca/etsmtl/log240/financej/DBUtils.java">
+        <result date="2024-09-29" statvalue="45" type="checkstyle"/>
+        <result date="2024-09-29" statvalue="19" type="pmd"/>
+        <result date="2024-10-30" statvalue="32" type="checkstyle"/>
+        <result date="2024-10-30" statvalue="19" type="pmd"/>
+        <result date="2024-11-18" statvalue="32" type="checkstyle"/>
+        <result date="2024-11-18" statvalue="19" type="pmd"/>
+    </file>
+    <file id="ca_etsmtl_log240_financej_FinanceJ.java" path="ca/etsmtl/log240/financej/FinanceJ.java">
+        <result date="2024-09-29" statvalue="236" type="checkstyle"/>
+        <result date="2024-09-29" statvalue="26" type="pmd"/>
+        <result date="2024-10-30" statvalue="235" type="checkstyle"/>
+        <result date="2024-10-30" statvalue="26" type="pmd"/>
+        <result date="2024-11-18" statvalue="230" type="checkstyle"/>
+        <result date="2024-11-18" statvalue="30" type="pmd"/>
+    </file>
+    <file id="ca_etsmtl_log240_financej_Ledger.java" path="ca/etsmtl/log240/financej/Ledger.java">
+        <result date="2024-09-29" statvalue="349" type="checkstyle"/>
+        <result date="2024-09-29" statvalue="29" type="pmd"/>
+        <result date="2024-10-30" statvalue="348" type="checkstyle"/>
+        <result date="2024-10-30" statvalue="29" type="pmd"/>
+        <result date="2024-11-18" statvalue="348" type="checkstyle"/>
+        <result date="2024-11-18" statvalue="29" type="pmd"/>
+    </file>
+    <file id="ca_etsmtl_log240_financej_Main.java" path="ca/etsmtl/log240/financej/Main.java">
+        <result date="2024-09-29" statvalue="5" type="checkstyle"/>
+        <result date="2024-09-29" statvalue="1" type="pmd"/>
+        <result date="2024-10-30" statvalue="3" type="checkstyle"/>
+        <result date="2024-10-30" statvalue="1" type="pmd"/>
+        <result date="2024-11-18" statvalue="3" type="checkstyle"/>
+        <result date="2024-11-18" statvalue="1" type="pmd"/>
+    </file>
+    <file id="ca_etsmtl_log240_financej_Reports.java" path="ca/etsmtl/log240/financej/Reports.java">
+        <result date="2024-09-29" statvalue="200" type="checkstyle"/>
+        <result date="2024-09-29" statvalue="21" type="pmd"/>
+        <result date="2024-10-30" statvalue="168" type="checkstyle"/>
+        <result date="2024-10-30" statvalue="21" type="pmd"/>
+        <result date="2024-11-18" statvalue="168" type="checkstyle"/>
+        <result date="2024-11-18" statvalue="21" type="pmd"/>
+    </file>
+    <file id="ca_etsmtl_log240_financej_AddUser.java" path="ca/etsmtl/log240/financej/AddUser.java">
+        <result date="2024-11-18" statvalue="1" type="checkstyle"/>
+    </file>
+    <file id="ca_etsmtl_log240_financej_Login.java" path="ca/etsmtl/log240/financej/Login.java">
+        <result date="2024-11-18" statvalue="1" type="checkstyle"/>
+    </file>
+</qalab>
