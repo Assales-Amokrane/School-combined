@@ -1,0 +1,40 @@
+"""
+Handler: Payment Creation Failed
+SPDX-License-Identifier: LGPL-3.0-or-later
+Auteurs : Gabriel C. Ullmann, Fabio Petrillo, 2025
+"""
+from typing import Dict, Any
+import config
+from db import get_sqlalchemy_session
+from event_management.base_handler import EventHandler
+from orders.commands.order_event_producer import OrderEventProducer
+from stocks.commands.write_stock import check_in_items_to_stock
+
+
+class PaymentCreationFailedHandler(EventHandler):
+    """Handles PaymentCreationFailed events"""
+    
+    def __init__(self):
+        self.order_producer = OrderEventProducer()
+        super().__init__()
+    
+    def get_event_type(self) -> str:
+        """Get event type name"""
+        return "PaymentCreationFailed"
+    
+    def handle(self, event_data: Dict[str, Any]) -> None:
+        """Execute every time the event is published"""
+        self.logger.debug(f"Compensating payment creation for order_id={event_data.get('order_id')}, reason={event_data.get('error')}")
+        order_event_producer = OrderEventProducer()
+        try:
+            session = get_sqlalchemy_session()
+            check_in_items_to_stock(session, event_data['order_items'])
+            session.commit()
+            event_data['event'] = "StockIncreased" # Si réussi, déclenchez StockIncreased
+        except Exception as e:
+            # TODO: Si l'operation a échoué, continuez la compensation des étapes précedentes. ???
+            event_data['error'] = str(e)
+            self.logger.error(f"Failed to compensate payment creation for order_id={event_data.get('order_id')}, error={str(e)}")
+        finally:
+            session.close()
+            order_event_producer.get_instance().send(config.KAFKA_TOPIC, value=event_data)
